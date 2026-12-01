@@ -9,3 +9,8 @@ next-env.d.ts
 .DS_Store
 
 .vercel
+/.references/
+/.impeccable/
+/test-results/
+/playwright-report/
+/target/

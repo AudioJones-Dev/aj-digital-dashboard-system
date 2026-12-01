@@ -1,0 +1,221 @@
+{
+  "version": "0.1.0",
+  "schema": "Validated supported DTCG 2025.10 subset, not a full external conformance certification",
+  "tokens": 107,
+  "generatedArtifacts": "consistent",
+  "webNativeColors": "exact parity",
+  "contrast": [
+    {
+      "mode": "dark",
+      "pair": "text/bg",
+      "ratio": 17.89,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "pair": "textSecondary/bg",
+      "ratio": 8.422,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "pair": "link/bg",
+      "ratio": 8.259,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "pair": "text/surface",
+      "ratio": 17.123,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "pair": "textSecondary/surface",
+      "ratio": 8.061,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "pair": "link/surface",
+      "ratio": 7.905,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "pair": "text/raised",
+      "ratio": 16.165,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "pair": "textSecondary/raised",
+      "ratio": 7.61,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "pair": "link/raised",
+      "ratio": 7.463,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "pair": "statusInk/signal",
+      "ratio": 18.008,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "pair": "statusInk/critical",
+      "ratio": 5.903,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "pair": "statusInk/warning",
+      "ratio": 11.229,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "pair": "statusInk/success",
+      "ratio": 15.382,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "pair": "controlBorder/bg",
+      "ratio": 3.928,
+      "minimum": 3,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "pair": "controlBorder/surface",
+      "ratio": 3.759,
+      "minimum": 3,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "pair": "text/bg",
+      "ratio": 17.744,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "pair": "textSecondary/bg",
+      "ratio": 4.517,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "pair": "link/bg",
+      "ratio": 17.744,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "pair": "text/surface",
+      "ratio": 17.89,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "pair": "textSecondary/surface",
+      "ratio": 4.555,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "pair": "link/surface",
+      "ratio": 17.89,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "pair": "text/raised",
+      "ratio": 17.744,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "pair": "textSecondary/raised",
+      "ratio": 4.517,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "pair": "link/raised",
+      "ratio": 17.744,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "pair": "statusInk/signal",
+      "ratio": 18.008,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "pair": "statusInk/critical",
+      "ratio": 5.903,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "pair": "statusInk/warning",
+      "ratio": 11.229,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "pair": "statusInk/success",
+      "ratio": 15.382,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "pair": "controlBorder/bg",
+      "ratio": 4.517,
+      "minimum": 3,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "pair": "controlBorder/surface",
+      "ratio": 4.555,
+      "minimum": 3,
+      "pass": true
+    }
+  ],
+  "baselineCaveat": "Canonical decorative borders and muted primitive are not assumed accessible for controls or small text. Light status hues are indicators, not body text.",
+  "nativeCompilation": "NOT RUN: Rust/Cargo unavailable on this host"
+}

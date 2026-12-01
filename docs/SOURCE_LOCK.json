@@ -1,0 +1,14 @@
+{
+  "canonical_design_blob": "3c1e7e09f85665b28808b4c70ce0ee33d15ebaea",
+  "original_hub_head": "17b2e1e80a361a03543513a48ff869e4eaca39e8",
+  "rune": {
+    "repository": "https://github.com/anomalyco/rune.git",
+    "branch": "dev",
+    "revision": "73a372dd63b81b3a5f06264f066bd3d06ba4afd7"
+  },
+  "drift_skill": {
+    "source": "AudioJones-Dev/audiojones.com/skills/design-drift-audit.skill.md",
+    "sha256": "1719637d7fda35e2adc2f6b7d4d2e981250c59d1a35127a34dca0a2151485558",
+    "status": "legacy orange/font rules conflict with canonical doctrine; not registered or installed"
+  }
+}

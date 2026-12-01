@@ -1,0 +1,8 @@
+[package]
+name = "aj-rune-theme"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+rune-core = { git = "https://github.com/anomalyco/rune.git", rev = "73a372dd63b81b3a5f06264f066bd3d06ba4afd7" }
