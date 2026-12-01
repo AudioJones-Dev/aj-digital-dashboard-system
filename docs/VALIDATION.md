@@ -1,5 +1,11 @@
 # AJDS validation report
 
+## Hosted verification update
+
+GitHub Actions [PR run 46734354607](https://github.com/AudioJones-Dev/aj-digital-dashboard-system/actions/runs/46734354607) passed the Windows web job (5 token tests, production build and 9 browser tests) and the Ubuntu Rune job (adapter compilation and 1 theme-loading test) at revision 38b7dd6. This provides hosted compilation evidence; native window/GPU rendering and desktop accessibility remain unverified. The local-only observations below describe the original authoring environment, not the later hosted result.
+
+The access-recovery correction adds 3 rendered-layout regression tests with synthetic Clerk identities: denied gallery access retains the actual account/navigation chrome, an authorized gallery remains isolated, and the authorized hub keeps its controls. These exercise the real layout/chrome modules; they are not a live Clerk sign-in test.
+
 Observed 2026-12-01. Local Windows, Node 26.13.0, Next.js 14.2.35, React 18.3.1, Playwright 1.65.1 / Chromium 159. Screens contain labeled synthetic data only.
 
 - Production Next.js build passes; original hub/project routes still build.

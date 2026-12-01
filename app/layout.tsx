@@ -48,7 +48,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const tree = (
     <html lang="en">
       <body className="font-body min-h-screen flex flex-col">
-        <SiteChrome>{content}</SiteChrome>
+        <SiteChrome isolateGallery={operator}>{content}</SiteChrome>
       </body>
     </html>
   );
