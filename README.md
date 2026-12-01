@@ -71,3 +71,24 @@ src/
 - No repo is hardcoded into the shell.
 - No secrets in source (`.env.example` only).
 - Mutating/deploy/delete commands are risk-labeled; execution is gated and logged.
+
+
+## AJDS shared design-system vertical slice
+
+The original hub remains intact. Open `/design-system` for the canonical light/dark component gallery; it uses one DTCG-style token source and isolated, explicitly synthetic consumer examples.
+
+```bash
+npm ci
+npm run tokens:generate
+npm run design:validate
+node --test tests/tokens.test.mjs
+npm run build
+npm run start
+# http://localhost:7500/design-system
+```
+
+Browser verification: `npx playwright install chromium`, then `npm run test:browser`. The first Windows screenshots establish regression baselines; later runs compare them. Automated accessibility checks do not replace manual screen-reader verification.
+
+See [architecture](docs/ARCHITECTURE.md), [validation](docs/VALIDATION.md), [source decisions](docs/SOURCE_DECISIONS.md), [generated tokens](docs/TOKENS.generated.md), and [adoption roadmap](docs/ROADMAP.md).
+
+The requested Rune dev clone is retained locally at `.references/rune`, pinned to `73a372dd63b81b3a5f06264f066bd3d06ba4afd7`. Its theme adapter is under `crates/aj-rune-theme`; Rust/Cargo are unavailable on this host, so native compilation/rendering remain unverified. Prepared CI includes a native theme test but has not run remotely.

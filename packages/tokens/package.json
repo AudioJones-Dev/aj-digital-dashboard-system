@@ -1,0 +1,7 @@
+{
+  "name": "@ajdigital/tokens",
+  "version": "0.1.0",
+  "private": true,
+  "exports": {".": "./tokens.ts", "./css": "./tokens.css", "./mobile": "./tokens.mobile.json"},
+  "description": "Locally consumable generated AJDS tokens. Publication is not enabled."
+}

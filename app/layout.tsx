@@ -3,8 +3,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { ClerkProvider } from "@clerk/nextjs";
 import { dark } from "@clerk/themes";
-import { TopNav } from "@/components/dashboard/TopNav";
-import { Footer } from "@/components/dashboard/Footer";
+import { SiteChrome } from "@/components/dashboard/SiteChrome";
 
 export const metadata: Metadata = {
   title: "AJ Digital — Dashboard System",
@@ -49,9 +48,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const tree = (
     <html lang="en">
       <body className="font-body min-h-screen flex flex-col">
-        <TopNav />
-        <div className="flex-1">{content}</div>
-        <Footer />
+        <SiteChrome isolateGallery={operator}>{content}</SiteChrome>
       </body>
     </html>
   );
