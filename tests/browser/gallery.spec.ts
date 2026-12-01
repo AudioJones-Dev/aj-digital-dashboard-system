@@ -9,6 +9,43 @@ test.beforeEach(async ({ page }) => {
 });
 
 for (const theme of ["dark", "light"] as const) {
+  test(`${theme} command menu visibly identifies the keyboard destination`, async ({ page }) => {
+    await page.getByRole("button", { name: theme === "dark" ? "Dark" : "Light", exact: true }).click();
+    await page.keyboard.press("Control+k");
+    const input = page.getByPlaceholder("Find a component or pattern…");
+    const active = page.locator('[cmdk-item][data-selected=true]');
+    const initialId = await active.getAttribute("id");
+    await page.keyboard.press("ArrowDown");
+    await expect(input).toBeFocused();
+    await expect(active).not.toHaveAttribute("id", initialId!);
+    await expect(input).toHaveAttribute("aria-activedescendant", (await active.getAttribute("id"))!);
+    const indicator = await active.evaluate(el => {
+      const style = getComputedStyle(el);
+      const luminance = (color: string) => {
+        const channels = color.match(/[\d.]+/g)!.slice(0, 3).map(Number).map(v => {
+          const s = v / 255;
+          return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+        });
+        return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+      };
+      const contrast = (a: string, b: string) => {
+        const values = [luminance(a), luminance(b)].sort((a, b) => b - a);
+        return (values[0] + 0.05) / (values[1] + 0.05);
+      };
+      return {
+        style: style.outlineStyle,
+        width: parseFloat(style.outlineWidth),
+        contrast: contrast(style.outlineColor, style.backgroundColor),
+      };
+    });
+    expect(indicator.style).toBe("solid");
+    expect(indicator.width).toBeGreaterThanOrEqual(2);
+    expect(indicator.contrast).toBeGreaterThanOrEqual(3);
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("dialog")).not.toBeVisible();
+    await expect(page.getByRole("heading", { name: "Clarity under pressure." })).toBeFocused();
+  });
+
   test(`${theme} appearance has accessible semantics and a captured baseline`, async ({ page }) => {
     await page.getByRole("button", { name: theme === "dark" ? "Dark" : "Light", exact: true }).click();
     await expect(page.locator(".ajds")).toHaveAttribute("data-theme", theme);
