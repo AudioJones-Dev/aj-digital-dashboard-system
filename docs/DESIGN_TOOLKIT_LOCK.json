@@ -1,0 +1,27 @@
+{
+  "reviewedAt": "2026-12-01",
+  "npmPackages": {
+    "motion": {
+      "version": "14.14.0",
+      "license": "MIT",
+      "repository": "https://github.com/motiondivision/motion"
+    },
+    "animejs": {
+      "version": "5.0.0",
+      "license": "MIT",
+      "repository": "https://github.com/juliangarnier/anime"
+    }
+  },
+  "emilSkills": {
+    "repository": "https://github.com/emilkowalski/skills",
+    "upstreamTree": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+    "observedInstalledNames": 19,
+    "upstreamNames": 20,
+    "absent": [
+      "write-swift"
+    ],
+    "contentsCompared": false,
+    "installedOrOverwrittenByThisTask": false
+  },
+  "liveAgentOpsChanged": false
+}
