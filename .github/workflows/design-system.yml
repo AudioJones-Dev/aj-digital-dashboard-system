@@ -12,6 +12,7 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci --no-audit --no-fund
+      - run: npm run design:toolkit
       - run: node --test tests/tokens.test.mjs tests/site-chrome.test.mjs
       - run: npm run build
       - run: npx playwright install chromium

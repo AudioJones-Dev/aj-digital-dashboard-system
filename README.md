@@ -75,6 +75,12 @@ src/
 
 ## AJDS shared design-system vertical slice
 
+Design operations: `npm run design:toolkit` checks the installed Motion/Anime.js
+versions, React SSR boundary and animation cleanup. See the [toolkit review](docs/DESIGN_OPERATIONS.md)
+for library selection, existing agent skills, motion rules and the separate
+baseline dependency-security findings. Installation does not add animation to
+existing routes or change the live AgentOps dashboard.
+
 The original hub remains intact. Open `/design-system` for the canonical light/dark component gallery; it uses one DTCG-style token source and isolated, explicitly synthetic consumer examples.
 
 ```bash
