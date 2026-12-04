@@ -23,6 +23,10 @@ import {
   useExperienceProfile,
 } from "../../../packages/profiles";
 import { Button, Status, ThemeProvider, useTheme } from "../../../packages/react";
+import {
+  AjdsRiveDashedHud,
+  AjdsRiveThemeSwitch,
+} from "../../../packages/rive";
 import { SpatialWorkspace } from "../../../packages/spatial";
 import { ajdsVersion, tokenCount } from "../../../packages/tokens/tokens";
 import "@fontsource/syne/700.css";
@@ -467,6 +471,59 @@ function WorkbenchBody() {
                 </div>
               </MaterialSurface>
             ))}
+          </div>
+        </section>
+
+        <section
+          className="aj-v2-section"
+          aria-labelledby="v2-rive-heading"
+        >
+          <div className="aj-v2-section-header">
+            <div>
+              <h2 id="v2-rive-heading">
+                Rive state machines &amp; HUD vector graphics (@ajdigital/rive)
+              </h2>
+              <p className="aj-v2-section-sub">
+                Self-hosted Rive WASM runtime driving interactive tactile
+                controls (Switcher state machine with Hover + swithTheme boolean
+                inputs) and 60fps 3-layer dashed orbital HUD geometry with
+                automatic offscreen pause and reduced-motion fallbacks.
+              </p>
+            </div>
+          </div>
+
+          <div className="aj-v2-spring-grid">
+            <MaterialSurface material="matte" className="aj-v2-material-tile">
+              <h3>Interactive theme state machine</h3>
+              <p>
+                Binds <code>Hover</code> and <code>swithTheme</code> boolean
+                inputs on <code>the-switch.riv</code> directly to the active
+                AJDS appearance context while preserving native{" "}
+                <code>role=&quot;switch&quot;</code> keyboard semantics.
+              </p>
+              <div>
+                <AjdsRiveThemeSwitch
+                  checked={theme === "light"}
+                  onCheckedChange={(nextLight) =>
+                    setTheme(nextLight ? "light" : "dark")
+                  }
+                />
+              </div>
+            </MaterialSurface>
+
+            <MaterialSurface material="matte" className="aj-v2-material-tile">
+              <h3>Dashed orbital HUD telemetry</h3>
+              <p>
+                Runs <code>State Machine 1</code> across three synchronized
+                60fps timelines in <code>dashed-lines.riv</code>, gated by{" "}
+                <code>IntersectionObserver</code> and{" "}
+                <code>prefers-reduced-motion</code>.
+              </p>
+              <AjdsRiveDashedHud
+                size={148}
+                forceStatic={!profile.reactiveShaders}
+              />
+            </MaterialSurface>
           </div>
         </section>
       </main>

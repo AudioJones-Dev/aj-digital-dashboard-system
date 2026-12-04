@@ -1,0 +1,12 @@
+{
+  "name": "@ajdigital/rive",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.tsx",
+  "types": "./index.tsx",
+  "peerDependencies": {
+    "@rive-app/react-canvas": "^4.42.0",
+    "react": "^19.0.0"
+  }
+}
