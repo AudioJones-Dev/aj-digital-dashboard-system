@@ -89,5 +89,6 @@
     width: 100%;
     transform: none !important;
     cursor: default;
+    touch-action: auto;
   }
 }

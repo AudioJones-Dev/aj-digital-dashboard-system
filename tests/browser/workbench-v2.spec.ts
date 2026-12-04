@@ -112,8 +112,14 @@ test("AJDS v2.0 workbench switches across all 8 experience profiles, passes WCAG
     .analyze();
   expect(lightAxe.violations).toEqual([]);
 
-  // Mobile 390x844 horizontal overflow check
+  // Mobile 390x844 horizontal overflow + static floating touch-action check
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("button", { name: "Float", exact: true }).click();
+  const mobileTouchAction = await page
+    .locator(".aj-spatial-inspector")
+    .evaluate((el) => getComputedStyle(el).touchAction);
+  expect(mobileTouchAction).toBe("auto");
+  await page.getByRole("button", { name: "Right", exact: true }).click();
   const layoutCheck = await page.evaluate(() => {
     const culprits: string[] = [];
     for (const el of Array.from(document.querySelectorAll("*"))) {

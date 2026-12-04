@@ -120,6 +120,7 @@ export function SpatialWorkspace({
     y: 0,
   });
   const [dragging, setDragging] = useState(false);
+  const [compactViewport, setCompactViewport] = useState(false);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const inspectorRef = useRef<HTMLElement | null>(null);
   const offsetRef = useRef<{ readonly x: number; readonly y: number }>({ x: 0, y: 0 });
@@ -129,6 +130,22 @@ export function SpatialWorkspace({
     readonly baseX: number;
     readonly baseY: number;
   } | null>(null);
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 820px)");
+    const sync = () => {
+      setCompactViewport(media.matches);
+      if (media.matches) {
+        dragOriginRef.current = null;
+        setDragging(false);
+        offsetRef.current = { x: 0, y: 0 };
+        setOffset({ x: 0, y: 0 });
+      }
+    };
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
 
   useEffect(() => {
     if (!spatialEnabled) {
@@ -141,9 +158,11 @@ export function SpatialWorkspace({
   }, [spatialEnabled]);
 
   const effectiveDock: SpatialDockMode = spatialEnabled ? dock : "docked-right";
+  const floatingInteractive =
+    spatialEnabled && !compactViewport && effectiveDock === "floating";
 
   useEffect(() => {
-    if (!spatialEnabled || effectiveDock !== "floating") return;
+    if (!floatingInteractive) return;
     const stageEl = stageRef.current;
     const panelEl = inspectorRef.current;
     if (!stageEl || !panelEl) return;
@@ -176,13 +195,19 @@ export function SpatialWorkspace({
       observer?.disconnect();
       window.removeEventListener("resize", reclamp);
     };
-  }, [effectiveDock, spatialEnabled]);
+  }, [floatingInteractive]);
 
   function selectDock(next: SpatialDockMode) {
     if (!spatialEnabled) return;
     setDock(next);
     offsetRef.current = { x: 0, y: 0 };
     setOffset({ x: 0, y: 0 });
+  }
+
+  function isFloatingActive(): boolean {
+    if (!floatingInteractive) return false;
+    if (typeof window !== "undefined" && window.innerWidth <= 820) return false;
+    return true;
   }
 
   function resolveClampedOffset(clientX: number, clientY: number) {
@@ -211,7 +236,7 @@ export function SpatialWorkspace({
   }
 
   function handlePointerDown(event: ReactPointerEvent<HTMLElement>) {
-    if (!spatialEnabled || effectiveDock !== "floating") return;
+    if (!isFloatingActive()) return;
     if ((event.target as HTMLElement).closest("button, input, select, a")) return;
     event.currentTarget.setPointerCapture(event.pointerId);
     dragOriginRef.current = {
@@ -224,7 +249,7 @@ export function SpatialWorkspace({
   }
 
   function handlePointerMove(event: ReactPointerEvent<HTMLElement>) {
-    if (!spatialEnabled || !dragOriginRef.current || effectiveDock !== "floating") {
+    if (!dragOriginRef.current || !isFloatingActive()) {
       return;
     }
     const next = resolveClampedOffset(event.clientX, event.clientY);
@@ -233,11 +258,16 @@ export function SpatialWorkspace({
   }
 
   function handlePointerUp(event: ReactPointerEvent<HTMLElement>) {
-    if (!spatialEnabled || !dragOriginRef.current || effectiveDock !== "floating") {
+    if (!dragOriginRef.current) {
       return;
     }
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+    if (!isFloatingActive()) {
+      dragOriginRef.current = null;
+      setDragging(false);
+      return;
     }
     const finalOffset = resolveClampedOffset(event.clientX, event.clientY);
     offsetRef.current = finalOffset;
@@ -278,7 +308,7 @@ export function SpatialWorkspace({
       ref={inspectorRef}
       aria-label={inspectorTitle}
       className={`${materialClass} aj-spatial-inspector`}
-      data-floating={effectiveDock === "floating" ? "true" : "false"}
+      data-floating={floatingInteractive ? "true" : "false"}
       data-dragging={dragging ? "true" : "false"}
       data-spatial-enabled={spatialEnabled ? "true" : "false"}
       onPointerDown={handlePointerDown}
@@ -286,7 +316,7 @@ export function SpatialWorkspace({
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
       style={
-        effectiveDock === "floating"
+        floatingInteractive
           ? { transform: `translate3d(${offset.x}px, ${offset.y}px, 0)` }
           : undefined
       }
