@@ -85,11 +85,23 @@ test("AJDS v2.0 workbench switches across all 8 experience profiles, passes WCAG
   expect(afterBox.y).toBeGreaterThanOrEqual(stageBox.y);
   expect(afterBox.x + afterBox.width).toBeLessThanOrEqual(stageBox.x + stageBox.width + 1);
 
+  // Drag floating inspector 400px left (without snapping) at 1440px, then shrink viewport to 821px and verify ResizeObserver re-clamps inside stage
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const wideBox = (await inspector.boundingBox())!;
+  await page.mouse.move(wideBox.x + 40, wideBox.y + 16);
+  await page.mouse.down();
+  await page.mouse.move(wideBox.x - 360, wideBox.y + 16, { steps: 6 });
+  await page.mouse.up();
+  await page.setViewportSize({ width: 821, height: 900 });
+  const shrunkInspector = (await inspector.boundingBox())!;
+  const shrunkStage = (await stage.boundingBox())!;
+  expect(shrunkInspector.x).toBeGreaterThanOrEqual(shrunkStage.x - 1);
   await page.getByRole("button", { name: "Left", exact: true }).click();
   await expect(page.locator(".aj-spatial-stage")).toHaveAttribute(
     "data-dock",
     "docked-left",
   );
+  await page.setViewportSize({ width: 1280, height: 720 });
 
   // Switch to Light appearance and verify WCAG 2.1 AA
   await page.getByRole("button", { name: "Switch to Light" }).click();

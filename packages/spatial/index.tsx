@@ -142,6 +142,42 @@ export function SpatialWorkspace({
 
   const effectiveDock: SpatialDockMode = spatialEnabled ? dock : "docked-right";
 
+  useEffect(() => {
+    if (!spatialEnabled || effectiveDock !== "floating") return;
+    const stageEl = stageRef.current;
+    const panelEl = inspectorRef.current;
+    if (!stageEl || !panelEl) return;
+
+    const reclamp = () => {
+      if (stageEl.clientWidth <= 0 || panelEl.offsetWidth <= 0) return;
+      const next = clampFloatingOffset({
+        offsetX: offsetRef.current.x,
+        offsetY: offsetRef.current.y,
+        stageWidth: stageEl.clientWidth,
+        stageHeight: stageEl.clientHeight,
+        panelWidth: panelEl.offsetWidth,
+        panelHeight: panelEl.offsetHeight,
+        inset: 20,
+        step: 8,
+      });
+      if (next.x !== offsetRef.current.x || next.y !== offsetRef.current.y) {
+        offsetRef.current = next;
+        setOffset(next);
+      }
+    };
+
+    reclamp();
+    const observer =
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(reclamp) : null;
+    observer?.observe(stageEl);
+    observer?.observe(panelEl);
+    window.addEventListener("resize", reclamp);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", reclamp);
+    };
+  }, [effectiveDock, spatialEnabled]);
+
   function selectDock(next: SpatialDockMode) {
     if (!spatialEnabled) return;
     setDock(next);
