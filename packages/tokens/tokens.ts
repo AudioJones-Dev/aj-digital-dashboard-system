@@ -1,6 +1,6 @@
 // Generated. Do not edit.
 export const ajdsVersion = "2.0.0";
-export const tokenCount = 129;
+export const tokenCount = 139;
 export const tokens = {
   "primitive.color.signal": "#E8FF5A",
   "primitive.color.signalInk": "#080808",
@@ -20,6 +20,13 @@ export const tokens = {
   "primitive.color.paper": "#F4F1E9",
   "primitive.color.paperRule": "#D8D3C6",
   "primitive.color.ink": "#080808",
+  "primitive.color.spVoid": "#000000",
+  "primitive.color.spPaused": "#0A0A0A",
+  "primitive.color.spHairline": "#262626",
+  "primitive.color.spGhost": "#7A7A7A",
+  "primitive.color.spWhite": "#FFFFFF",
+  "primitive.color.spLime": "#D5FF00",
+  "primitive.color.spGameOver": "#E3242B",
   "theme.dark.bg": "#080808",
   "theme.dark.surface": "#0F0F0F",
   "theme.dark.raised": "#161616",
@@ -59,6 +66,8 @@ export const tokens = {
   "font.display": "Syne, \"DM Sans\", sans-serif",
   "font.body": "\"DM Sans\", system-ui, sans-serif",
   "font.mono": "\"DM Mono\", monospace",
+  "font.savepointDisplay": "Michroma, Eurostile, \"Arial Black\", sans-serif",
+  "font.savepointUi": "\"Saira Semi Condensed\", \"Barlow Semi Condensed\", \"Arial Narrow\", sans-serif",
   "weight.regular": "400",
   "weight.medium": "500",
   "weight.bold": "700",
@@ -93,6 +102,7 @@ export const tokens = {
   "radius.pill": "999px",
   "container.app": "1280px",
   "container.wide": "1440px",
+  "container.fullBleed": "1920px",
   "container.prose": "680px",
   "container.gutter": "24px",
   "motion.fast": "120ms",
@@ -288,7 +298,7 @@ export const experienceProfiles = {
   },
   "cinematic-spatial": {
     "id": "cinematic-spatial",
-    "application": "ATLAS",
+    "application": "ATLAS (Spatial)",
     "label": "Cinematic spatial intelligence",
     "mode": "operate",
     "density": "compact",
@@ -297,6 +307,21 @@ export const experienceProfiles = {
     "overlayMaterial": "glass",
     "grainEnabled": 1,
     "spatialDocking": true,
-    "reactiveShaders": true
+    "reactiveShaders": true,
+    "zeroRadius": false
+  },
+  "savepoint-hud": {
+    "id": "savepoint-hud",
+    "application": "ATLAS / Savepoint",
+    "label": "Pitch-black hairline HUD",
+    "mode": "operate",
+    "density": "compact",
+    "containerMax": "var(--aj-container-full-bleed)",
+    "surfaceMaterial": "matte",
+    "overlayMaterial": "matte",
+    "grainEnabled": 0,
+    "spatialDocking": true,
+    "reactiveShaders": true,
+    "zeroRadius": true
   }
 } as const;

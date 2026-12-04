@@ -1,7 +1,7 @@
 {
   "version": "2.0.0",
   "schema": "Validated supported DTCG 2025.10 subset, not a full external conformance certification",
-  "tokens": 129,
+  "tokens": 139,
   "generatedArtifacts": "consistent",
   "webNativeColors": "exact parity",
   "contrast": [

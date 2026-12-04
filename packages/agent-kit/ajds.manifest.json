@@ -124,7 +124,7 @@
     },
     "cinematic-spatial": {
       "id": "cinematic-spatial",
-      "application": "ATLAS",
+      "application": "ATLAS (Spatial)",
       "label": "Cinematic spatial intelligence",
       "mode": "operate",
       "density": "compact",
@@ -133,7 +133,22 @@
       "overlayMaterial": "glass",
       "grainEnabled": 1,
       "spatialDocking": true,
-      "reactiveShaders": true
+      "reactiveShaders": true,
+      "zeroRadius": false
+    },
+    "savepoint-hud": {
+      "id": "savepoint-hud",
+      "application": "ATLAS / Savepoint",
+      "label": "Pitch-black hairline HUD",
+      "mode": "operate",
+      "density": "compact",
+      "containerMax": "var(--aj-container-full-bleed)",
+      "surfaceMaterial": "matte",
+      "overlayMaterial": "matte",
+      "grainEnabled": 0,
+      "spatialDocking": true,
+      "reactiveShaders": true,
+      "zeroRadius": true
     }
   },
   "springs": {

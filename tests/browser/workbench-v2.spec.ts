@@ -2,13 +2,13 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import fs from "node:fs";
 
-test("AJDS v2.0 workbench switches across all 8 experience profiles, passes WCAG 2.1 AA in dark and light, and has zero mobile overflow", async ({
+test("AJDS v2.0 workbench switches across all 9 experience profiles, passes WCAG 2.1 AA in dark and light, and has zero mobile overflow", async ({
   page,
 }) => {
   await page.goto("/design-system/v2");
   await expect(
     page.getByRole("heading", {
-      name: "Shared infrastructure for eight distinct operating surfaces.",
+      name: "Shared infrastructure for nine distinct operating surfaces.",
     }),
   ).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
@@ -50,8 +50,50 @@ test("AJDS v2.0 workbench switches across all 8 experience profiles, passes WCAG
     "docked-right",
   );
 
+  // Switch to ATLAS / Savepoint (savepoint-hud) and verify 0px radius, zero grain/blur, and #000000 Void dark tokens
+  await page.getByRole("button", { name: /Savepoint/i }).click();
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-ajds-profile",
+    "savepoint-hud",
+  );
+  const savepointCascade = await page.evaluate(async () => {
+    await Promise.all([
+      document.fonts.load("16px Michroma"),
+      document.fonts.load('16px "Saira Semi Condensed"'),
+    ]);
+    await document.fonts.ready;
+    const ajds = document.querySelector(".ajds")!;
+    const styles = getComputedStyle(ajds);
+    const rootStyles = getComputedStyle(document.documentElement);
+    return {
+      grainEnabled: styles.getPropertyValue("--aj-profile-grain-enabled").trim(),
+      blurScale: styles.getPropertyValue("--aj-profile-blur-scale").trim(),
+      cardRadius: styles.getPropertyValue("--aj-radius-card").trim(),
+      bg: styles.getPropertyValue("--aj-bg").trim().toUpperCase(),
+      portalRadius: rootStyles.getPropertyValue("--aj-radius-card").trim(),
+      portalBg: rootStyles.getPropertyValue("--aj-bg").trim().toUpperCase(),
+      michromaLoaded: document.fonts.check("16px Michroma"),
+      sairaLoaded: document.fonts.check('16px "Saira Semi Condensed"'),
+    };
+  });
+  expect(savepointCascade).toEqual({
+    grainEnabled: "0",
+    blurScale: "0",
+    cardRadius: "0px",
+    bg: "#000000",
+    portalRadius: "0px",
+    portalBg: "#000000",
+    michromaLoaded: true,
+    sairaLoaded: true,
+  });
+  const savepointAxe = await new AxeBuilder({ page })
+    .include(".ajds")
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+    .analyze();
+  expect(savepointAxe.violations).toEqual([]);
+
   // Switch back to ATLAS (cinematic-spatial) and test spatial dock modes + floating stage bounds clamping
-  await page.getByRole("button", { name: /ATLAS/i }).click();
+  await page.getByRole("button", { name: /ATLAS \(Spatial\)/i }).click();
   await expect(page.locator("html")).toHaveAttribute(
     "data-ajds-profile",
     "cinematic-spatial",

@@ -22,7 +22,14 @@
     "border-strong": "#333333",
     "paper": "#F4F1E9",
     "paper-rule": "#D8D3C6",
-    "ink": "#080808"
+    "ink": "#080808",
+    "sp-void": "#000000",
+    "sp-paused": "#0A0A0A",
+    "sp-hairline": "#262626",
+    "sp-ghost": "#7A7A7A",
+    "sp-white": "#FFFFFF",
+    "sp-lime": "#D5FF00",
+    "sp-game-over": "#E3242B"
   },
   "light": {
     "bg": "#F4F1E9",
@@ -99,6 +106,7 @@
     "radius-pill": 999,
     "container-app": 1280,
     "container-wide": 1440,
+    "container-full-bleed": 1920,
     "container-prose": 680,
     "container-gutter": 24,
     "motion-fast": 120,

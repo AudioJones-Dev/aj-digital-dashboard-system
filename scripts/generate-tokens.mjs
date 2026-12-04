@@ -140,7 +140,7 @@ const experienceProfiles = {
   },
   'cinematic-spatial': {
     id: 'cinematic-spatial',
-    application: 'ATLAS',
+    application: 'ATLAS (Spatial)',
     label: 'Cinematic spatial intelligence',
     mode: 'operate',
     density: 'compact',
@@ -150,6 +150,21 @@ const experienceProfiles = {
     grainEnabled: 1,
     spatialDocking: true,
     reactiveShaders: true,
+    zeroRadius: false,
+  },
+  'savepoint-hud': {
+    id: 'savepoint-hud',
+    application: 'ATLAS / Savepoint',
+    label: 'Pitch-black hairline HUD',
+    mode: 'operate',
+    density: 'compact',
+    containerMax: 'var(--aj-container-full-bleed)',
+    surfaceMaterial: 'matte',
+    overlayMaterial: 'matte',
+    grainEnabled: 0,
+    spatialDocking: true,
+    reactiveShaders: true,
+    zeroRadius: true,
   },
 };
 
@@ -192,8 +207,16 @@ for (const mode of ['dark', 'light']) {
 for (const profile of Object.values(experienceProfiles)) {
   const rowHeight = profile.density === 'compact' ? 'var(--aj-density-compact)' : 'var(--aj-density-comfortable)';
   const blurScale = profile.overlayMaterial === 'matte' ? 0 : 1;
-  stylesheet += `[data-ajds-profile="${profile.id}"], [data-ajds-profile="${profile.id}"] .ajds {\n`;
-  stylesheet += `  --aj-profile-row-height: ${rowHeight};\n  --aj-profile-container: ${profile.containerMax};\n  --aj-profile-grain-enabled: ${profile.grainEnabled};\n  --aj-profile-blur-scale: ${blurScale};\n}\n`;
+  stylesheet += `[data-ajds-profile="${profile.id}"], :root[data-ajds-theme][data-ajds-profile="${profile.id}"], [data-ajds-profile="${profile.id}"] .ajds {\n`;
+  stylesheet += `  --aj-profile-row-height: ${rowHeight};\n  --aj-profile-container: ${profile.containerMax};\n  --aj-profile-grain-enabled: ${profile.grainEnabled};\n  --aj-profile-blur-scale: ${blurScale};\n`;
+  if (profile.zeroRadius) {
+    stylesheet += '  --aj-radius-control: 0px;\n  --aj-radius-card: 0px;\n  --aj-radius-panel: 0px;\n  --aj-radius-pill: 0px;\n  --aj-component-card-radius: 0px;\n  --aj-font-display: var(--aj-font-savepoint-display);\n  --aj-font-body: var(--aj-font-savepoint-ui);\n';
+  }
+  stylesheet += '}\n';
+  if (profile.zeroRadius) {
+    stylesheet += `:root[data-ajds-theme="dark"][data-ajds-profile="${profile.id}"], [data-ajds-profile="${profile.id}"][data-theme="dark"], [data-ajds-profile="${profile.id}"] .ajds[data-theme="dark"] {\n`;
+    stylesheet += '  --aj-bg: var(--aj-primitive-color-sp-void);\n  --aj-surface: var(--aj-primitive-color-sp-paused);\n  --aj-raised: var(--aj-primitive-color-sp-paused);\n  --aj-border: var(--aj-primitive-color-sp-hairline);\n  --aj-border-strong: var(--aj-primitive-color-sp-ghost);\n  --aj-control-border: var(--aj-primitive-color-sp-ghost);\n  --aj-text: var(--aj-primitive-color-sp-white);\n  --aj-text-secondary: var(--aj-primitive-color-sp-white);\n  --aj-focus: var(--aj-primitive-color-sp-white);\n  --aj-signal: var(--aj-primitive-color-sp-lime);\n  --aj-signal-ink: var(--aj-primitive-color-sp-void);\n}\n';
+  }
 }
 
 stylesheet += '@media (prefers-reduced-motion: reduce) { .ajds, :root[data-ajds-theme] { --aj-motion-fast: 0ms; --aj-motion-standard: 0ms; } }\n';

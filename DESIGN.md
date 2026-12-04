@@ -50,6 +50,18 @@ text, and borders.
 | Border / strong | `#222222` / `#333333` | `--aj-border*` |
 | Paper (light-split) / ink | `#F4F1E9` / `#080808` | `--aj-paper` / `--aj-ink` |
 
+### 2.1 Savepoint HUD profile primitives
+
+| Role | Hex | Token |
+| ---- | --- | ----- |
+| Void canvas | `#000000` | `--aj-primitive-color-sp-void` |
+| Paused surface | `#0A0A0A` | `--aj-primitive-color-sp-paused` |
+| Hairline frame | `#262626` | `--aj-primitive-color-sp-hairline` |
+| Ghost muted / outline | `#7A7A7A` | `--aj-primitive-color-sp-ghost` |
+| Signal White | `#FFFFFF` | `--aj-primitive-color-sp-white` |
+| Signal Lime | `#D5FF00` | `--aj-primitive-color-sp-lime` |
+| Game Over | `#E3242B` | `--aj-primitive-color-sp-game-over` |
+
 ---
 
 ## 3. Typography
