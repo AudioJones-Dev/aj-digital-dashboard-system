@@ -1,0 +1,173 @@
+{
+  "schemaVersion": "2.0.0",
+  "ajdsVersion": "2.0.0",
+  "canonicalRepository": "AudioJones-Dev/aj-digital-dashboard-system",
+  "canonicalSubdomain": "design.ajdigital.app",
+  "flagshipImplementation": "AudioJones-Dev/atlas",
+  "packages": [
+    "@ajdigital/tokens",
+    "@ajdigital/materials",
+    "@ajdigital/motion",
+    "@ajdigital/profiles",
+    "@ajdigital/react",
+    "@ajdigital/spatial",
+    "@ajdigital/intelligence",
+    "@ajdigital/agent-kit"
+  ],
+  "typography": {
+    "display": [
+      "Syne",
+      "DM Sans",
+      "sans-serif"
+    ],
+    "body": [
+      "DM Sans",
+      "system-ui",
+      "sans-serif"
+    ],
+    "mono": [
+      "DM Mono",
+      "monospace"
+    ]
+  },
+  "experienceProfiles": {
+    "editorial": {
+      "id": "editorial",
+      "application": "AudioJones.com",
+      "label": "Premium editorial",
+      "mode": "persuade",
+      "density": "comfortable",
+      "containerMax": "var(--aj-container-wide)",
+      "surfaceMaterial": "matte",
+      "overlayMaterial": "matte",
+      "grainEnabled": 1,
+      "spatialDocking": false,
+      "reactiveShaders": false
+    },
+    "operational-intelligence": {
+      "id": "operational-intelligence",
+      "application": "ResponseOS",
+      "label": "Operational intelligence",
+      "mode": "operate",
+      "density": "comfortable",
+      "containerMax": "var(--aj-container-app)",
+      "surfaceMaterial": "matte",
+      "overlayMaterial": "acrylic",
+      "grainEnabled": 1,
+      "spatialDocking": false,
+      "reactiveShaders": false
+    },
+    "field-operations": {
+      "id": "field-operations",
+      "application": "Worksie",
+      "label": "Functional field operations",
+      "mode": "operate",
+      "density": "comfortable",
+      "containerMax": "var(--aj-container-app)",
+      "surfaceMaterial": "matte",
+      "overlayMaterial": "matte",
+      "grainEnabled": 0,
+      "spatialDocking": false,
+      "reactiveShaders": false
+    },
+    "analytical-intelligence": {
+      "id": "analytical-intelligence",
+      "application": "ReKonr",
+      "label": "Analytical intelligence",
+      "mode": "operate",
+      "density": "compact",
+      "containerMax": "var(--aj-container-wide)",
+      "surfaceMaterial": "matte",
+      "overlayMaterial": "acrylic",
+      "grainEnabled": 0,
+      "spatialDocking": true,
+      "reactiveShaders": false
+    },
+    "knowledge-visualization": {
+      "id": "knowledge-visualization",
+      "application": "ONTOS",
+      "label": "Knowledge visualization",
+      "mode": "operate",
+      "density": "compact",
+      "containerMax": "var(--aj-container-wide)",
+      "surfaceMaterial": "matte",
+      "overlayMaterial": "glass",
+      "grainEnabled": 1,
+      "spatialDocking": true,
+      "reactiveShaders": true
+    },
+    "mission-control": {
+      "id": "mission-control",
+      "application": "AgentOps",
+      "label": "Mission control",
+      "mode": "operate",
+      "density": "compact",
+      "containerMax": "var(--aj-container-wide)",
+      "surfaceMaterial": "matte",
+      "overlayMaterial": "matte",
+      "grainEnabled": 0,
+      "spatialDocking": true,
+      "reactiveShaders": false
+    },
+    "audio-reactive": {
+      "id": "audio-reactive",
+      "application": "PHŌNĒ",
+      "label": "Audio-reactive interface",
+      "mode": "experience",
+      "density": "comfortable",
+      "containerMax": "var(--aj-container-app)",
+      "surfaceMaterial": "acrylic",
+      "overlayMaterial": "glass",
+      "grainEnabled": 1,
+      "spatialDocking": false,
+      "reactiveShaders": true
+    },
+    "cinematic-spatial": {
+      "id": "cinematic-spatial",
+      "application": "ATLAS",
+      "label": "Cinematic spatial intelligence",
+      "mode": "operate",
+      "density": "compact",
+      "containerMax": "var(--aj-container-wide)",
+      "surfaceMaterial": "acrylic",
+      "overlayMaterial": "glass",
+      "grainEnabled": 1,
+      "spatialDocking": true,
+      "reactiveShaders": true
+    }
+  },
+  "springs": {
+    "snappy": {
+      "type": "spring",
+      "stiffness": 520,
+      "damping": 38,
+      "mass": 0.8
+    },
+    "spatial": {
+      "type": "spring",
+      "stiffness": 360,
+      "damping": 34,
+      "mass": 1
+    },
+    "fluid": {
+      "type": "spring",
+      "stiffness": 240,
+      "damping": 28,
+      "mass": 1.1
+    }
+  },
+  "materials": [
+    "matte",
+    "acrylic",
+    "glass",
+    "grain",
+    "illumination"
+  ],
+  "hardRules": [
+    "Never invent raw hex, rgb, hsl, or oklch literals in component CSS; reference --aj-* CSS custom properties.",
+    "Reserve --aj-signal (#E8FF5A) for at most one primary focal CTA or active intelligence state per view.",
+    "Never use linear-gradient or radial-gradient text or decorative SaaS backgrounds.",
+    "Always honor prefers-reduced-motion and prefers-reduced-transparency media queries.",
+    "Bind spatial docking and WebGL intelligence shaders only on profiles where spatialDocking or reactiveShaders is true."
+  ]
+}

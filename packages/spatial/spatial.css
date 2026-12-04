@@ -1,0 +1,88 @@
+/* AJDS v2.0 Spatial Workspace — Token-governed docking & floating stage */
+
+.aj-spatial-stage {
+  position: relative;
+  display: grid;
+  gap: var(--aj-space-16);
+  min-height: 440px;
+  padding: var(--aj-space-20);
+  border: 1px solid var(--aj-border);
+  border-radius: var(--aj-radius-panel);
+  background: var(--aj-bg);
+  overflow: hidden;
+}
+
+.aj-spatial-stage[data-dock="docked-right"] {
+  grid-template-columns: minmax(0, 1fr) 340px;
+}
+
+.aj-spatial-stage[data-dock="docked-left"] {
+  grid-template-columns: 340px minmax(0, 1fr);
+}
+
+.aj-spatial-stage[data-dock="docked-bottom"] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.aj-spatial-stage[data-dock="floating"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.aj-spatial-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: var(--aj-space-12);
+  padding: var(--aj-space-16);
+}
+
+.aj-spatial-inspector[data-floating="true"] {
+  position: absolute;
+  top: var(--aj-space-20);
+  right: var(--aj-space-20);
+  width: min(360px, calc(100% - 40px));
+  z-index: 20;
+  cursor: grab;
+  touch-action: none;
+}
+
+.aj-spatial-inspector[data-dragging="true"] {
+  cursor: grabbing;
+}
+
+.aj-spatial-dock-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--aj-space-4);
+}
+
+.aj-spatial-dock-btn {
+  padding: var(--aj-space-4) var(--aj-space-8);
+  border-radius: var(--aj-radius-control);
+  border: 1px solid var(--aj-control-border);
+  background: var(--aj-surface);
+  color: var(--aj-text-secondary);
+  font-family: var(--aj-font-mono);
+  font-size: var(--aj-size-label);
+  cursor: pointer;
+}
+
+.aj-spatial-dock-btn[aria-pressed="true"] {
+  background: var(--aj-selected);
+  color: var(--aj-text);
+  border-color: var(--aj-text);
+}
+
+@media (max-width: 820px) {
+  .aj-spatial-stage[data-dock="docked-right"],
+  .aj-spatial-stage[data-dock="docked-left"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aj-spatial-inspector[data-floating="true"] {
+    position: static;
+    width: 100%;
+    transform: none !important;
+    cursor: default;
+  }
+}

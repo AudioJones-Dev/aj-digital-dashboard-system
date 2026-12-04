@@ -1,8 +1,11 @@
 {
   "name": "aj-digital-dashboard-system",
-  "version": "0.1.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Reusable AJ Digital project dashboard hub \u00e2\u20ac\u201d a local-first shell that discovers projects and consumes each project's /api/data + manifest.",
+  "description": "Canonical AJ Digital Design System v2.0 (AJDS) and shared project control hub.",
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
     "dev": "next dev -p 7500",
     "build": "next build",
@@ -26,17 +29,17 @@
     "animejs": "5.0.0",
     "cmdk": "^1.1.1",
     "motion": "14.14.0",
-    "next": "^14.2.35",
-    "react": "18.3.1",
-    "react-dom": "18.3.1",
+    "next": "15.5.29",
+    "react": "19.1.4",
+    "react-dom": "19.1.4",
     "sonner": "^2.0.8"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.1",
     "@types/node": "20.14.0",
-    "@types/react": "18.3.3",
-    "@types/react-dom": "18.3.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
     "ajv": "^8.20.0",
     "autoprefixer": "10.4.20",
     "postcss": "8.4.47",

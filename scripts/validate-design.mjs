@@ -61,11 +61,12 @@ for (const mode of ['dark','light']) {
   for (const bg of ['bg','surface']) pairs.push({mode,pair:`controlBorder/${bg}`,ratio:contrast(t.controlBorder,t[bg]),minimum:3});
 }
 const failures=pairs.filter(p=>p.ratio<p.minimum);
-const report={version:'0.1.0',schema:'Validated supported DTCG 2025.10 subset, not a full external conformance certification',tokens:Object.keys(flat).length,generatedArtifacts:'consistent',webNativeColors:'exact parity',contrast:pairs.map(p=>({...p,ratio:Number(p.ratio.toFixed(3)),pass:p.ratio>=p.minimum})),baselineCaveat:'Canonical decorative borders and muted primitive are not assumed accessible for controls or small text. Light status hues are indicators, not body text.',nativeCompilation:'NOT RUN: Rust/Cargo unavailable on this host'};
+const version = source.$extensions?.['app.ajdigital.provenance']?.version ?? '2.0.0';
+const report={version,schema:'Validated supported DTCG 2025.10 subset, not a full external conformance certification',tokens:Object.keys(flat).length,generatedArtifacts:'consistent',webNativeColors:'exact parity',contrast:pairs.map(p=>({...p,ratio:Number(p.ratio.toFixed(3)),pass:p.ratio>=p.minimum})),baselineCaveat:'Canonical decorative borders and muted primitive are not assumed accessible for controls or small text. Light status hues are indicators, not body text.',nativeCompilation:'NOT RUN: Rust/Cargo unavailable on this host'};
 if (process.argv.includes('--report')) fs.writeFileSync(path.join(root,'docs/VALIDATION.generated.json'),JSON.stringify(report,null,2)+'\n');
 if (failures.length) { console.error(failures);process.exitCode=1; }
 else console.log(`${pairs.length} semantic contrast pairs pass; native/web theme colors match.`);
-// Drift guard is scoped to new AJDS styles; legacy hub drift is documented, not silently rewritten.
-for (const name of ['packages/react/styles.css','src/components/design-system/gallery.css']) {
-  if (/#[0-9a-fA-F]{3,8}\b|linear-gradient\(|radial-gradient\(/.test(read(name))) throw new Error(`Unregistered color/decorative gradient in ${name}`);
+// Drift guard is scoped to AJDS styles; legacy hub drift is documented, not silently rewritten.
+for (const name of ['packages/react/styles.css','packages/materials/materials.css','packages/spatial/spatial.css','src/components/design-system/gallery.css','src/components/design-system/workbench-v2.css']) {
+  if (fs.existsSync(path.join(root, name)) && /#[0-9a-fA-F]{3,8}\b|linear-gradient\(|radial-gradient\(/.test(read(name))) throw new Error(`Unregistered color/decorative gradient in ${name}`);
 }

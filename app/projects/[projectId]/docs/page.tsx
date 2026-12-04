@@ -3,8 +3,9 @@ import { EmptyState } from "@/components/dashboard/EmptyState";
 
 export const dynamic = "force-dynamic";
 
-export default async function Docs({ params }: { params: { projectId: string } }) {
-  const p = await loadProject(params.projectId);
+export default async function Docs({ params }: { params: Promise<{ projectId: string }> }) {
+  const { projectId } = await params;
+  const p = await loadProject(projectId);
   const docs = p?.manifest?.docs;
   if (!docs) return <EmptyState title="No docs configured" hint="Add docs.canonical to the project manifest." />;
   return (

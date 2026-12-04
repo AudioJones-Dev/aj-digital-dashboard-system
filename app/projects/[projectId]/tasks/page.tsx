@@ -5,8 +5,9 @@ import { EmptyState } from "@/components/dashboard/EmptyState";
 export const dynamic = "force-dynamic";
 const ORDER: Record<string, number> = { Blocked: 0, "In Progress": 1, Todo: 2, Done: 3 };
 
-export default async function Tasks({ params }: { params: { projectId: string } }) {
-  const p = await loadProject(params.projectId);
+export default async function Tasks({ params }: { params: Promise<{ projectId: string }> }) {
+  const { projectId } = await params;
+  const p = await loadProject(projectId);
   if (!p?.online || !p.data) return <EmptyState title="No live data" hint="Start the project's dashboard server." />;
   const tasks = [...p.data.tasks].sort((a, b) => (ORDER[a.status] ?? 9) - (ORDER[b.status] ?? 9));
   return (

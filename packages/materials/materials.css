@@ -1,0 +1,76 @@
+/* AJDS v2.0 Material System — Zero raw color literals; pure token references */
+
+.aj-material-matte {
+  background: var(--aj-surface);
+  border: 1px solid var(--aj-border);
+  border-radius: var(--aj-radius-card);
+}
+
+.aj-material-acrylic {
+  background: color-mix(in srgb, var(--aj-surface) 80%, transparent);
+  border: 1px solid color-mix(in srgb, var(--aj-text) 10%, var(--aj-border));
+  backdrop-filter: blur(calc(var(--aj-material-acrylic-blur) * var(--aj-profile-blur-scale, 1))) saturate(var(--aj-material-acrylic-saturate));
+  -webkit-backdrop-filter: blur(calc(var(--aj-material-acrylic-blur) * var(--aj-profile-blur-scale, 1))) saturate(var(--aj-material-acrylic-saturate));
+}
+
+.aj-material-glass {
+  background: color-mix(in srgb, var(--aj-raised) 66%, transparent);
+  border: 1px solid color-mix(in srgb, var(--aj-text) 14%, var(--aj-border));
+  border-radius: var(--aj-radius-panel);
+  backdrop-filter: blur(calc(var(--aj-material-glass-blur) * var(--aj-profile-blur-scale, 1))) saturate(var(--aj-material-glass-saturate));
+  -webkit-backdrop-filter: blur(calc(var(--aj-material-glass-blur) * var(--aj-profile-blur-scale, 1))) saturate(var(--aj-material-glass-saturate));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--aj-text) 14%, transparent),
+    var(--aj-elevation-overlay);
+}
+
+.aj-material-paper {
+  background: var(--aj-primitive-color-paper);
+  color: var(--aj-primitive-color-ink);
+  border: 1px solid var(--aj-primitive-color-paper-rule);
+  border-radius: var(--aj-radius-card);
+}
+
+.aj-illumination-signal {
+  border-color: color-mix(in srgb, var(--aj-signal) 42%, var(--aj-border-strong));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--aj-signal) 24%, transparent),
+    0 14px 36px color-mix(in srgb, var(--aj-primitive-color-ink) 62%, transparent);
+}
+
+.aj-illumination-white {
+  border-color: color-mix(in srgb, var(--aj-text) 28%, var(--aj-border-strong));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--aj-text) 20%, transparent),
+    var(--aj-elevation-overlay);
+}
+
+.aj-grain-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: calc(var(--aj-material-grain-opacity) * var(--aj-profile-grain-enabled, 1));
+  mix-blend-mode: overlay;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .aj-material-acrylic {
+    background: var(--aj-surface);
+    border-color: var(--aj-control-border);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .aj-material-glass {
+    background: var(--aj-raised);
+    border-color: var(--aj-control-border);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: var(--aj-elevation-overlay);
+  }
+
+  .aj-grain-layer {
+    opacity: 0;
+  }
+}

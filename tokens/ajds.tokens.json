@@ -1,12 +1,22 @@
 {
-  "$description": "AJDS 0.1.0: Editorial Intelligence Systems. One source, generated renderers.",
+  "$description": "AJDS 2.0.0: Editorial & Spatial Intelligence Systems. One source, generated renderers, eight experience profiles.",
   "$extensions": {
     "app.ajdigital.provenance": {
-      "version": "0.1.0",
+      "version": "2.0.0",
       "designBlob": "3c1e7e09f85665b28808b4c70ce0ee33d15ebaea",
       "designSource": "AudioJones-Dev/audiojones.com/docs/design/DESIGN.md",
       "runeRev": "73a372dd63b81b3a5f06264f066bd3d06ba4afd7",
-      "lightTheme": "Explicit user-requested operational extension using existing approved primitives; not a replacement of editorial paper doctrine"
+      "lightTheme": "Explicit user-requested operational extension using existing approved primitives; not a replacement of editorial paper doctrine",
+      "experienceProfiles": [
+        "editorial",
+        "operational-intelligence",
+        "field-operations",
+        "analytical-intelligence",
+        "knowledge-visualization",
+        "mission-control",
+        "audio-reactive",
+        "cinematic-spatial"
+      ]
     }
   },
   "primitive": {
@@ -588,6 +598,13 @@
     }
   },
   "radius": {
+    "none": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      }
+    },
     "control": {
       "$type": "dimension",
       "$value": {
@@ -599,6 +616,13 @@
       "$type": "dimension",
       "$value": {
         "value": 8,
+        "unit": "px"
+      }
+    },
+    "panel": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
         "unit": "px"
       }
     },
@@ -735,6 +759,104 @@
     "cardRadius": {
       "$type": "dimension",
       "$value": "{radius.card}"
+    }
+  },
+  "material": {
+    "acrylicBlur": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "acrylicSaturate": {
+      "$type": "number",
+      "$value": 1.2
+    },
+    "acrylicOpacity": {
+      "$type": "number",
+      "$value": 0.8
+    },
+    "glassBlur": {
+      "$type": "dimension",
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      }
+    },
+    "glassSaturate": {
+      "$type": "number",
+      "$value": 1.45
+    },
+    "glassOpacity": {
+      "$type": "number",
+      "$value": 0.66
+    },
+    "grainOpacity": {
+      "$type": "number",
+      "$value": 0.028
+    },
+    "specularOpacity": {
+      "$type": "number",
+      "$value": 0.14
+    },
+    "illuminationOpacity": {
+      "$type": "number",
+      "$value": 0.22
+    }
+  },
+  "spring": {
+    "snappyStiffness": {
+      "$type": "number",
+      "$value": 520
+    },
+    "snappyDamping": {
+      "$type": "number",
+      "$value": 38
+    },
+    "snappyMass": {
+      "$type": "number",
+      "$value": 0.8
+    },
+    "spatialStiffness": {
+      "$type": "number",
+      "$value": 360
+    },
+    "spatialDamping": {
+      "$type": "number",
+      "$value": 34
+    },
+    "spatialMass": {
+      "$type": "number",
+      "$value": 1
+    },
+    "fluidStiffness": {
+      "$type": "number",
+      "$value": 240
+    },
+    "fluidDamping": {
+      "$type": "number",
+      "$value": 28
+    },
+    "fluidMass": {
+      "$type": "number",
+      "$value": 1.1
+    }
+  },
+  "spatial": {
+    "gridStep": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "snapThreshold": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
     }
   },
   "elevation": {

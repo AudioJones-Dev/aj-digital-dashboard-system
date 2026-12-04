@@ -1,0 +1,13 @@
+{
+  "name": "@ajdigital/motion",
+  "version": "2.0.0",
+  "private": true,
+  "exports": {
+    ".": "./index.tsx"
+  },
+  "peerDependencies": {
+    "motion": "14.14.0",
+    "react": "^18.3.1 || ^19"
+  },
+  "description": "AJDS v2.0 governed spring presets and reduced-motion physics provider."
+}

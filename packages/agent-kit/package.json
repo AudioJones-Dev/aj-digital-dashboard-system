@@ -1,0 +1,10 @@
+{
+  "name": "@ajdigital/agent-kit",
+  "version": "2.0.0",
+  "private": true,
+  "exports": {
+    ".": "./index.ts",
+    "./manifest": "./ajds.manifest.json"
+  },
+  "description": "Machine-readable AJDS v2.0 design instructions and contract manifest for coding agents."
+}

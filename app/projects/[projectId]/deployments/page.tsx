@@ -3,8 +3,9 @@ import { EmptyState } from "@/components/dashboard/EmptyState";
 
 export const dynamic = "force-dynamic";
 
-export default async function Deployments({ params }: { params: { projectId: string } }) {
-  const p = await loadProject(params.projectId);
+export default async function Deployments({ params }: { params: Promise<{ projectId: string }> }) {
+  const { projectId } = await params;
+  const p = await loadProject(projectId);
   const dep = p?.manifest?.deployment;
   const proj = p?.manifest?.project;
   if (!dep) return <EmptyState title="No deployment config" />;

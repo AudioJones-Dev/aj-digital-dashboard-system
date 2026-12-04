@@ -9,8 +9,9 @@ import { notFound } from "next/navigation";
 export const dynamic = "force-dynamic";
 const commandRunnerEnabled = process.env.NEXT_PUBLIC_ENABLE_COMMAND_RUNNER === "true";
 
-export default async function Overview({ params }: { params: { projectId: string } }) {
-  const p = await loadProject(params.projectId);
+export default async function Overview({ params }: { params: Promise<{ projectId: string }> }) {
+  const { projectId } = await params;
+  const p = await loadProject(projectId);
   if (!p) notFound();
   if (!p.online || !p.data) return <EmptyState title="Project offline" hint={`Start its dashboard server${p.manifest ? ` on port ${p.manifest.project.localPort}` : ""} and refresh.`} />;
 
