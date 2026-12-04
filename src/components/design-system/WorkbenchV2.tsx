@@ -108,7 +108,7 @@ function WorkbenchBody() {
         <section className="aj-v2-hero" aria-labelledby="v2-hero-heading">
           <div>
             <h1 id="v2-hero-heading">
-              Shared infrastructure for eight distinct operating surfaces.
+              Shared infrastructure for nine distinct operating surfaces.
             </h1>
             <p className="aj-v2-lead">
               Tokens define identity, components define structure, materials

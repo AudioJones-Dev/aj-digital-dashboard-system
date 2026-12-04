@@ -156,7 +156,7 @@
     },
     "cinematic-spatial": {
       "id": "cinematic-spatial",
-      "application": "ATLAS",
+      "application": "ATLAS (Spatial)",
       "label": "Cinematic spatial intelligence",
       "mode": "operate",
       "density": "compact",
@@ -165,7 +165,22 @@
       "overlayMaterial": "glass",
       "grainEnabled": 1,
       "spatialDocking": true,
-      "reactiveShaders": true
+      "reactiveShaders": true,
+      "zeroRadius": false
+    },
+    "savepoint-hud": {
+      "id": "savepoint-hud",
+      "application": "ATLAS / Savepoint",
+      "label": "Pitch-black hairline HUD",
+      "mode": "operate",
+      "density": "compact",
+      "containerMax": "var(--aj-container-full-bleed)",
+      "surfaceMaterial": "matte",
+      "overlayMaterial": "matte",
+      "grainEnabled": 0,
+      "spatialDocking": true,
+      "reactiveShaders": true,
+      "zeroRadius": true
     }
   },
   "tokens": {
@@ -328,6 +343,69 @@
         0.03137254901960784,
         0.03137254901960784,
         0.03137254901960784
+      ],
+      "alpha": 1
+    },
+    "primitive.color.spVoid": {
+      "colorSpace": "srgb",
+      "components": [
+        0,
+        0,
+        0
+      ],
+      "alpha": 1
+    },
+    "primitive.color.spPaused": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0392156862745098,
+        0.0392156862745098,
+        0.0392156862745098
+      ],
+      "alpha": 1
+    },
+    "primitive.color.spHairline": {
+      "colorSpace": "srgb",
+      "components": [
+        0.14901960784313725,
+        0.14901960784313725,
+        0.14901960784313725
+      ],
+      "alpha": 1
+    },
+    "primitive.color.spGhost": {
+      "colorSpace": "srgb",
+      "components": [
+        0.47843137254901963,
+        0.47843137254901963,
+        0.47843137254901963
+      ],
+      "alpha": 1
+    },
+    "primitive.color.spWhite": {
+      "colorSpace": "srgb",
+      "components": [
+        1,
+        1,
+        1
+      ],
+      "alpha": 1
+    },
+    "primitive.color.spLime": {
+      "colorSpace": "srgb",
+      "components": [
+        0.8352941176470589,
+        1,
+        0
+      ],
+      "alpha": 1
+    },
+    "primitive.color.spGameOver": {
+      "colorSpace": "srgb",
+      "components": [
+        0.8901960784313725,
+        0.1411764705882353,
+        0.16862745098039217
       ],
       "alpha": 1
     },
@@ -669,6 +747,18 @@
       "DM Mono",
       "monospace"
     ],
+    "font.savepointDisplay": [
+      "Michroma",
+      "Eurostile",
+      "Arial Black",
+      "sans-serif"
+    ],
+    "font.savepointUi": [
+      "Saira Semi Condensed",
+      "Barlow Semi Condensed",
+      "Arial Narrow",
+      "sans-serif"
+    ],
     "weight.regular": 400,
     "weight.medium": 500,
     "weight.bold": 700,
@@ -791,6 +881,10 @@
     },
     "container.wide": {
       "value": 1440,
+      "unit": "px"
+    },
+    "container.fullBleed": {
+      "value": 1920,
       "unit": "px"
     },
     "container.prose": {

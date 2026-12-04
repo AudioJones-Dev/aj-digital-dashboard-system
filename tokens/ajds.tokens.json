@@ -1,5 +1,5 @@
 {
-  "$description": "AJDS 2.0.0: Editorial & Spatial Intelligence Systems. One source, generated renderers, eight experience profiles.",
+  "$description": "AJDS 2.0.0: Editorial & Spatial Intelligence Systems. One source, generated renderers, nine experience profiles.",
   "$extensions": {
     "app.ajdigital.provenance": {
       "version": "2.0.0",
@@ -15,7 +15,8 @@
         "knowledge-visualization",
         "mission-control",
         "audio-reactive",
-        "cinematic-spatial"
+        "cinematic-spatial",
+        "savepoint-hud"
       ]
     }
   },
@@ -236,6 +237,90 @@
           ],
           "alpha": 1
         }
+      },
+      "spVoid": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 1
+        }
+      },
+      "spPaused": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0392156862745098,
+            0.0392156862745098,
+            0.0392156862745098
+          ],
+          "alpha": 1
+        }
+      },
+      "spHairline": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.14901960784313725,
+            0.14901960784313725,
+            0.14901960784313725
+          ],
+          "alpha": 1
+        }
+      },
+      "spGhost": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.47843137254901963,
+            0.47843137254901963,
+            0.47843137254901963
+          ],
+          "alpha": 1
+        }
+      },
+      "spWhite": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "alpha": 1
+        }
+      },
+      "spLime": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8352941176470589,
+            1,
+            0
+          ],
+          "alpha": 1
+        }
+      },
+      "spGameOver": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8901960784313725,
+            0.1411764705882353,
+            0.16862745098039217
+          ],
+          "alpha": 1
+        }
       }
     }
   },
@@ -411,6 +496,24 @@
       "$value": [
         "DM Mono",
         "monospace"
+      ]
+    },
+    "savepointDisplay": {
+      "$type": "fontFamily",
+      "$value": [
+        "Michroma",
+        "Eurostile",
+        "Arial Black",
+        "sans-serif"
+      ]
+    },
+    "savepointUi": {
+      "$type": "fontFamily",
+      "$value": [
+        "Saira Semi Condensed",
+        "Barlow Semi Condensed",
+        "Arial Narrow",
+        "sans-serif"
       ]
     }
   },
@@ -646,6 +749,13 @@
       "$type": "dimension",
       "$value": {
         "value": 1440,
+        "unit": "px"
+      }
+    },
+    "fullBleed": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1920,
         "unit": "px"
       }
     },

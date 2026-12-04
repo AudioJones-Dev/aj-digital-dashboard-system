@@ -22,9 +22,18 @@
   --aj-primitive-color-paper: #F4F1E9;
   --aj-primitive-color-paper-rule: #D8D3C6;
   --aj-primitive-color-ink: #080808;
+  --aj-primitive-color-sp-void: #000000;
+  --aj-primitive-color-sp-paused: #0A0A0A;
+  --aj-primitive-color-sp-hairline: #262626;
+  --aj-primitive-color-sp-ghost: #7A7A7A;
+  --aj-primitive-color-sp-white: #FFFFFF;
+  --aj-primitive-color-sp-lime: #D5FF00;
+  --aj-primitive-color-sp-game-over: #E3242B;
   --aj-font-display: Syne, "DM Sans", sans-serif;
   --aj-font-body: "DM Sans", system-ui, sans-serif;
   --aj-font-mono: "DM Mono", monospace;
+  --aj-font-savepoint-display: Michroma, Eurostile, "Arial Black", sans-serif;
+  --aj-font-savepoint-ui: "Saira Semi Condensed", "Barlow Semi Condensed", "Arial Narrow", sans-serif;
   --aj-weight-regular: 400;
   --aj-weight-medium: 500;
   --aj-weight-bold: 700;
@@ -59,6 +68,7 @@
   --aj-radius-pill: 999px;
   --aj-container-app: 1280px;
   --aj-container-wide: 1440px;
+  --aj-container-full-bleed: 1920px;
   --aj-container-prose: 680px;
   --aj-container-gutter: 24px;
   --aj-motion-fast: 120ms;
@@ -187,6 +197,32 @@
   --aj-profile-container: var(--aj-container-wide);
   --aj-profile-grain-enabled: 1;
   --aj-profile-blur-scale: 1;
+}
+[data-ajds-profile="savepoint-hud"], [data-ajds-profile="savepoint-hud"] .ajds {
+  --aj-profile-row-height: var(--aj-density-compact);
+  --aj-profile-container: var(--aj-container-full-bleed);
+  --aj-profile-grain-enabled: 0;
+  --aj-profile-blur-scale: 0;
+  --aj-radius-control: 0px;
+  --aj-radius-card: 0px;
+  --aj-radius-panel: 0px;
+  --aj-radius-pill: 0px;
+  --aj-component-card-radius: 0px;
+  --aj-font-display: var(--aj-font-savepoint-display);
+  --aj-font-body: var(--aj-font-savepoint-ui);
+}
+[data-ajds-profile="savepoint-hud"][data-theme="dark"], [data-ajds-profile="savepoint-hud"] .ajds[data-theme="dark"] {
+  --aj-bg: var(--aj-primitive-color-sp-void);
+  --aj-surface: var(--aj-primitive-color-sp-paused);
+  --aj-raised: var(--aj-primitive-color-sp-paused);
+  --aj-border: var(--aj-primitive-color-sp-hairline);
+  --aj-border-strong: var(--aj-primitive-color-sp-ghost);
+  --aj-control-border: var(--aj-primitive-color-sp-ghost);
+  --aj-text: var(--aj-primitive-color-sp-white);
+  --aj-text-secondary: var(--aj-primitive-color-sp-white);
+  --aj-focus: var(--aj-primitive-color-sp-white);
+  --aj-signal: var(--aj-primitive-color-sp-lime);
+  --aj-signal-ink: var(--aj-primitive-color-sp-void);
 }
 @media (prefers-reduced-motion: reduce) { .ajds, :root[data-ajds-theme] { --aj-motion-fast: 0ms; --aj-motion-standard: 0ms; } }
 @media (prefers-reduced-transparency: reduce) { :root, .ajds, :root[data-ajds-theme], [data-ajds-profile], [data-ajds-profile] .ajds { --aj-material-acrylic-blur: 0px; --aj-material-glass-blur: 0px; --aj-material-acrylic-opacity: 1; --aj-material-glass-opacity: 1; --aj-profile-grain-enabled: 0; --aj-profile-blur-scale: 0; } }
