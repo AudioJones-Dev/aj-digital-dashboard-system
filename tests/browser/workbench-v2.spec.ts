@@ -145,8 +145,8 @@ test("AJDS v2.0 workbench switches across all 9 experience profiles, passes WCAG
   );
   await page.setViewportSize({ width: 1280, height: 720 });
 
-  // Switch to Light appearance and verify WCAG 2.1 AA
-  await page.getByRole("button", { name: "Switch to Light" }).click();
+  // Switch to Light appearance via the Rive state-machine switch and verify WCAG 2.1 AA
+  await page.getByRole("switch", { name: "Switch appearance to Light" }).click();
   await expect(page.locator(".ajds")).toHaveAttribute("data-theme", "light");
   const lightAxe = await new AxeBuilder({ page })
     .include(".ajds")

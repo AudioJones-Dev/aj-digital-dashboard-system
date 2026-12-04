@@ -247,6 +247,7 @@ const agentManifest = {
     '@ajdigital/react',
     '@ajdigital/spatial',
     '@ajdigital/intelligence',
+    '@ajdigital/rive',
     '@ajdigital/agent-kit',
   ],
   typography: {
