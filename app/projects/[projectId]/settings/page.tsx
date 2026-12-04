@@ -3,8 +3,9 @@ import { EmptyState } from "@/components/dashboard/EmptyState";
 
 export const dynamic = "force-dynamic";
 
-export default async function Settings({ params }: { params: { projectId: string } }) {
-  const p = await loadProject(params.projectId);
+export default async function Settings({ params }: { params: Promise<{ projectId: string }> }) {
+  const { projectId } = await params;
+  const p = await loadProject(projectId);
   if (!p?.manifest) return <EmptyState title="No manifest" hint="This project doesn't expose /api/manifest yet." />;
   const m = p.manifest;
   return (

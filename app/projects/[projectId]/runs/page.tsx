@@ -3,8 +3,9 @@ import { EmptyState } from "@/components/dashboard/EmptyState";
 
 export const dynamic = "force-dynamic";
 
-export default async function Runs({ params }: { params: { projectId: string } }) {
-  const p = await loadProject(params.projectId);
+export default async function Runs({ params }: { params: Promise<{ projectId: string }> }) {
+  const { projectId } = await params;
+  const p = await loadProject(projectId);
   const activity = p?.data?.activity || [];
   if (!activity.length) return <EmptyState title="Run console" hint="Recent task updates/comments appear here as the ledger fills." />;
   return (

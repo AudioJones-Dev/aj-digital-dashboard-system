@@ -4,8 +4,9 @@ import { EmptyState } from "@/components/dashboard/EmptyState";
 
 export const dynamic = "force-dynamic";
 
-export default async function Metrics({ params }: { params: { projectId: string } }) {
-  const p = await loadProject(params.projectId);
+export default async function Metrics({ params }: { params: Promise<{ projectId: string }> }) {
+  const { projectId } = await params;
+  const p = await loadProject(projectId);
   if (!p?.online || !p.data) return <EmptyState title="No live data" />;
   const d = p.data;
   const done = d.tasks.filter((t) => t.status === "Done").length;

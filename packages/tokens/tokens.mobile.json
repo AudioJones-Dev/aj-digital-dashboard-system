@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "2.0.0",
   "themes": {
     "dark": {
       "bg": "#080808",
@@ -40,6 +40,132 @@
       "success": "#3DFFB0",
       "statusInk": "#080808",
       "focus": "#080808"
+    }
+  },
+  "springs": {
+    "snappy": {
+      "type": "spring",
+      "stiffness": 520,
+      "damping": 38,
+      "mass": 0.8
+    },
+    "spatial": {
+      "type": "spring",
+      "stiffness": 360,
+      "damping": 34,
+      "mass": 1
+    },
+    "fluid": {
+      "type": "spring",
+      "stiffness": 240,
+      "damping": 28,
+      "mass": 1.1
+    }
+  },
+  "experienceProfiles": {
+    "editorial": {
+      "id": "editorial",
+      "application": "AudioJones.com",
+      "label": "Premium editorial",
+      "mode": "persuade",
+      "density": "comfortable",
+      "containerMax": "var(--aj-container-wide)",
+      "surfaceMaterial": "matte",
+      "overlayMaterial": "matte",
+      "grainEnabled": 1,
+      "spatialDocking": false,
+      "reactiveShaders": false
+    },
+    "operational-intelligence": {
+      "id": "operational-intelligence",
+      "application": "ResponseOS",
+      "label": "Operational intelligence",
+      "mode": "operate",
+      "density": "comfortable",
+      "containerMax": "var(--aj-container-app)",
+      "surfaceMaterial": "matte",
+      "overlayMaterial": "acrylic",
+      "grainEnabled": 1,
+      "spatialDocking": false,
+      "reactiveShaders": false
+    },
+    "field-operations": {
+      "id": "field-operations",
+      "application": "Worksie",
+      "label": "Functional field operations",
+      "mode": "operate",
+      "density": "comfortable",
+      "containerMax": "var(--aj-container-app)",
+      "surfaceMaterial": "matte",
+      "overlayMaterial": "matte",
+      "grainEnabled": 0,
+      "spatialDocking": false,
+      "reactiveShaders": false
+    },
+    "analytical-intelligence": {
+      "id": "analytical-intelligence",
+      "application": "ReKonr",
+      "label": "Analytical intelligence",
+      "mode": "operate",
+      "density": "compact",
+      "containerMax": "var(--aj-container-wide)",
+      "surfaceMaterial": "matte",
+      "overlayMaterial": "acrylic",
+      "grainEnabled": 0,
+      "spatialDocking": true,
+      "reactiveShaders": false
+    },
+    "knowledge-visualization": {
+      "id": "knowledge-visualization",
+      "application": "ONTOS",
+      "label": "Knowledge visualization",
+      "mode": "operate",
+      "density": "compact",
+      "containerMax": "var(--aj-container-wide)",
+      "surfaceMaterial": "matte",
+      "overlayMaterial": "glass",
+      "grainEnabled": 1,
+      "spatialDocking": true,
+      "reactiveShaders": true
+    },
+    "mission-control": {
+      "id": "mission-control",
+      "application": "AgentOps",
+      "label": "Mission control",
+      "mode": "operate",
+      "density": "compact",
+      "containerMax": "var(--aj-container-wide)",
+      "surfaceMaterial": "matte",
+      "overlayMaterial": "matte",
+      "grainEnabled": 0,
+      "spatialDocking": true,
+      "reactiveShaders": false
+    },
+    "audio-reactive": {
+      "id": "audio-reactive",
+      "application": "PHŌNĒ",
+      "label": "Audio-reactive interface",
+      "mode": "experience",
+      "density": "comfortable",
+      "containerMax": "var(--aj-container-app)",
+      "surfaceMaterial": "acrylic",
+      "overlayMaterial": "glass",
+      "grainEnabled": 1,
+      "spatialDocking": false,
+      "reactiveShaders": true
+    },
+    "cinematic-spatial": {
+      "id": "cinematic-spatial",
+      "application": "ATLAS",
+      "label": "Cinematic spatial intelligence",
+      "mode": "operate",
+      "density": "compact",
+      "containerMax": "var(--aj-container-wide)",
+      "surfaceMaterial": "acrylic",
+      "overlayMaterial": "glass",
+      "grainEnabled": 1,
+      "spatialDocking": true,
+      "reactiveShaders": true
     }
   },
   "tokens": {
@@ -639,12 +765,20 @@
       "value": 80,
       "unit": "px"
     },
+    "radius.none": {
+      "value": 0,
+      "unit": "px"
+    },
     "radius.control": {
       "value": 4,
       "unit": "px"
     },
     "radius.card": {
       "value": 8,
+      "unit": "px"
+    },
+    "radius.panel": {
+      "value": 12,
       "unit": "px"
     },
     "radius.pill": {
@@ -712,6 +846,38 @@
     },
     "component.cardRadius": {
       "value": 8,
+      "unit": "px"
+    },
+    "material.acrylicBlur": {
+      "value": 16,
+      "unit": "px"
+    },
+    "material.acrylicSaturate": 1.2,
+    "material.acrylicOpacity": 0.8,
+    "material.glassBlur": {
+      "value": 28,
+      "unit": "px"
+    },
+    "material.glassSaturate": 1.45,
+    "material.glassOpacity": 0.66,
+    "material.grainOpacity": 0.028,
+    "material.specularOpacity": 0.14,
+    "material.illuminationOpacity": 0.22,
+    "spring.snappyStiffness": 520,
+    "spring.snappyDamping": 38,
+    "spring.snappyMass": 0.8,
+    "spring.spatialStiffness": 360,
+    "spring.spatialDamping": 34,
+    "spring.spatialMass": 1,
+    "spring.fluidStiffness": 240,
+    "spring.fluidDamping": 28,
+    "spring.fluidMass": 1.1,
+    "spatial.gridStep": {
+      "value": 8,
+      "unit": "px"
+    },
+    "spatial.snapThreshold": {
+      "value": 16,
       "unit": "px"
     },
     "elevation.overlay": {

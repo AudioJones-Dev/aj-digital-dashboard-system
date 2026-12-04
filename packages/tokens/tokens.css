@@ -1,4 +1,8 @@
 /* Generated from tokens/ajds.tokens.json. Do not edit. */
+:root {
+  --aj-profile-grain-enabled: 1;
+  --aj-profile-blur-scale: 1;
+}
 .ajds, :root[data-ajds-theme] {
   --aj-primitive-color-signal: #E8FF5A;
   --aj-primitive-color-signal-ink: #080808;
@@ -48,8 +52,10 @@
   --aj-space-48: 48px;
   --aj-space-64: 64px;
   --aj-space-80: 80px;
+  --aj-radius-none: 0px;
   --aj-radius-control: 4px;
   --aj-radius-card: 8px;
+  --aj-radius-panel: 12px;
   --aj-radius-pill: 999px;
   --aj-container-app: 1280px;
   --aj-container-wide: 1440px;
@@ -70,6 +76,26 @@
   --aj-component-button-height: 44px;
   --aj-component-input-height: 44px;
   --aj-component-card-radius: 8px;
+  --aj-material-acrylic-blur: 16px;
+  --aj-material-acrylic-saturate: 1.2;
+  --aj-material-acrylic-opacity: 0.8;
+  --aj-material-glass-blur: 28px;
+  --aj-material-glass-saturate: 1.45;
+  --aj-material-glass-opacity: 0.66;
+  --aj-material-grain-opacity: 0.028;
+  --aj-material-specular-opacity: 0.14;
+  --aj-material-illumination-opacity: 0.22;
+  --aj-spring-snappy-stiffness: 520;
+  --aj-spring-snappy-damping: 38;
+  --aj-spring-snappy-mass: 0.8;
+  --aj-spring-spatial-stiffness: 360;
+  --aj-spring-spatial-damping: 34;
+  --aj-spring-spatial-mass: 1;
+  --aj-spring-fluid-stiffness: 240;
+  --aj-spring-fluid-damping: 28;
+  --aj-spring-fluid-mass: 1.1;
+  --aj-spatial-grid-step: 8px;
+  --aj-spatial-snap-threshold: 16px;
   --aj-elevation-overlay: 0px 16px 40px 0px rgba(0, 0, 0, 0.55);
 }
 .ajds[data-theme="dark"], :root[data-ajds-theme="dark"] {
@@ -114,4 +140,53 @@
   --aj-status-ink: #080808;
   --aj-focus: #080808;
 }
+[data-ajds-profile="editorial"], [data-ajds-profile="editorial"] .ajds {
+  --aj-profile-row-height: var(--aj-density-comfortable);
+  --aj-profile-container: var(--aj-container-wide);
+  --aj-profile-grain-enabled: 1;
+  --aj-profile-blur-scale: 0;
+}
+[data-ajds-profile="operational-intelligence"], [data-ajds-profile="operational-intelligence"] .ajds {
+  --aj-profile-row-height: var(--aj-density-comfortable);
+  --aj-profile-container: var(--aj-container-app);
+  --aj-profile-grain-enabled: 1;
+  --aj-profile-blur-scale: 1;
+}
+[data-ajds-profile="field-operations"], [data-ajds-profile="field-operations"] .ajds {
+  --aj-profile-row-height: var(--aj-density-comfortable);
+  --aj-profile-container: var(--aj-container-app);
+  --aj-profile-grain-enabled: 0;
+  --aj-profile-blur-scale: 0;
+}
+[data-ajds-profile="analytical-intelligence"], [data-ajds-profile="analytical-intelligence"] .ajds {
+  --aj-profile-row-height: var(--aj-density-compact);
+  --aj-profile-container: var(--aj-container-wide);
+  --aj-profile-grain-enabled: 0;
+  --aj-profile-blur-scale: 1;
+}
+[data-ajds-profile="knowledge-visualization"], [data-ajds-profile="knowledge-visualization"] .ajds {
+  --aj-profile-row-height: var(--aj-density-compact);
+  --aj-profile-container: var(--aj-container-wide);
+  --aj-profile-grain-enabled: 1;
+  --aj-profile-blur-scale: 1;
+}
+[data-ajds-profile="mission-control"], [data-ajds-profile="mission-control"] .ajds {
+  --aj-profile-row-height: var(--aj-density-compact);
+  --aj-profile-container: var(--aj-container-wide);
+  --aj-profile-grain-enabled: 0;
+  --aj-profile-blur-scale: 0;
+}
+[data-ajds-profile="audio-reactive"], [data-ajds-profile="audio-reactive"] .ajds {
+  --aj-profile-row-height: var(--aj-density-comfortable);
+  --aj-profile-container: var(--aj-container-app);
+  --aj-profile-grain-enabled: 1;
+  --aj-profile-blur-scale: 1;
+}
+[data-ajds-profile="cinematic-spatial"], [data-ajds-profile="cinematic-spatial"] .ajds {
+  --aj-profile-row-height: var(--aj-density-compact);
+  --aj-profile-container: var(--aj-container-wide);
+  --aj-profile-grain-enabled: 1;
+  --aj-profile-blur-scale: 1;
+}
 @media (prefers-reduced-motion: reduce) { .ajds, :root[data-ajds-theme] { --aj-motion-fast: 0ms; --aj-motion-standard: 0ms; } }
+@media (prefers-reduced-transparency: reduce) { :root, .ajds, :root[data-ajds-theme], [data-ajds-profile], [data-ajds-profile] .ajds { --aj-material-acrylic-blur: 0px; --aj-material-glass-blur: 0px; --aj-material-acrylic-opacity: 1; --aj-material-glass-opacity: 1; --aj-profile-grain-enabled: 0; --aj-profile-blur-scale: 0; } }

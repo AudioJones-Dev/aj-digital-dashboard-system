@@ -1,0 +1,12 @@
+{
+  "name": "@ajdigital/profiles",
+  "version": "2.0.0",
+  "private": true,
+  "exports": {
+    ".": "./index.tsx"
+  },
+  "peerDependencies": {
+    "react": "^18.3.1 || ^19"
+  },
+  "description": "AJDS v2.0 Experience Profiles across all 8 AJ Digital applications."
+}

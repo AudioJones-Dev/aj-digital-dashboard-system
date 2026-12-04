@@ -1,0 +1,13 @@
+{
+  "name": "@ajdigital/intelligence",
+  "version": "2.0.0",
+  "private": true,
+  "exports": {
+    ".": "./index.tsx",
+    "./shaders": "./shaders.ts"
+  },
+  "peerDependencies": {
+    "react": "^18.3.1 || ^19"
+  },
+  "description": "AJDS v2.0 GLSL shader library and reactive Jarvis intelligence canvas with SVG reduced-motion fallback."
+}

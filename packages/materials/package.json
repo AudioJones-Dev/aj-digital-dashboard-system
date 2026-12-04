@@ -1,0 +1,13 @@
+{
+  "name": "@ajdigital/materials",
+  "version": "2.0.0",
+  "private": true,
+  "exports": {
+    ".": "./index.tsx",
+    "./css": "./materials.css"
+  },
+  "peerDependencies": {
+    "react": "^18.3.1 || ^19"
+  },
+  "description": "AJDS v2.0 CSS material primitives: Matte, Fluent Acrylic, Apple Liquid Glass, Monochromatic Grain, and Signal Illumination."
+}
