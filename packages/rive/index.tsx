@@ -10,12 +10,18 @@ import {
   useStateMachineInput,
 } from "@rive-app/react-canvas";
 
-let configuredWasmUrl: string | null = null;
+let configuredKey: string | null = null;
 
-export function configureAjdsRiveWasm(wasmUrl = "/rive/rive.wasm"): void {
-  if (typeof window !== "undefined" && configuredWasmUrl !== wasmUrl) {
+export function configureAjdsRiveWasm(
+  wasmUrl = "/rive/rive.wasm",
+  fallbackWasmUrl = "/rive/rive_fallback.wasm",
+): void {
+  const key = `${wasmUrl}|${fallbackWasmUrl}`;
+  if (typeof window !== "undefined" && configuredKey !== key) {
     RuntimeLoader.setWasmUrl(wasmUrl);
-    configuredWasmUrl = wasmUrl;
+    RuntimeLoader.setWasmFallbackUrl(fallbackWasmUrl);
+    RuntimeLoader.setWasmThreadsUrl(null);
+    configuredKey = key;
   }
 }
 
@@ -34,15 +40,27 @@ function useReducedMotion(): boolean {
 function SwitchCanvas(props: {
   readonly src: string;
   readonly wasmUrl: string;
+  readonly fallbackWasmUrl: string;
   readonly hovered: boolean;
   readonly checked: boolean;
+  readonly onLoadError: () => void;
 }) {
-  configureAjdsRiveWasm(props.wasmUrl);
+  configureAjdsRiveWasm(props.wasmUrl, props.fallbackWasmUrl);
+  const onErrorRef = useRef(props.onLoadError);
+  onErrorRef.current = props.onLoadError;
+  useEffect(() => {
+    RuntimeLoader.getInstance(
+      () => {},
+      () => onErrorRef.current(),
+    );
+  }, []);
+
   const { rive, RiveComponent } = useRive({
     src: props.src,
     artboard: "Switcher",
     stateMachines: "State Machine 1",
     autoplay: true,
+    onLoadError: () => props.onLoadError(),
     layout: new Layout({
       fit: Fit.Contain,
       alignment: Alignment.Center,
@@ -92,6 +110,7 @@ export interface AjdsRiveThemeSwitchProps {
   readonly onCheckedChange: (nextChecked: boolean) => void;
   readonly src?: string;
   readonly wasmUrl?: string;
+  readonly fallbackWasmUrl?: string;
   readonly checkedLabel?: string;
   readonly uncheckedLabel?: string;
   readonly ariaLabel?: string;
@@ -102,6 +121,7 @@ export function AjdsRiveThemeSwitch({
   onCheckedChange,
   src = "/rive/the-switch.riv",
   wasmUrl = "/rive/rive.wasm",
+  fallbackWasmUrl = "/rive/rive_fallback.wasm",
   checkedLabel = "Light",
   uncheckedLabel = "Dark",
   ariaLabel,
@@ -109,6 +129,7 @@ export function AjdsRiveThemeSwitch({
   const reducedMotion = useReducedMotion();
   const [mounted, setMounted] = useState(false);
   const [hovered, setHovered] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
 
   useEffect(() => {
     setMounted(true);
@@ -136,7 +157,7 @@ export function AjdsRiveThemeSwitch({
         padding: "6px 14px 6px 8px",
       }}
     >
-      {mounted && !reducedMotion ? (
+      {mounted && !reducedMotion && !loadFailed ? (
         <span
           aria-hidden="true"
           style={{
@@ -153,8 +174,10 @@ export function AjdsRiveThemeSwitch({
           <SwitchCanvas
             src={src}
             wasmUrl={wasmUrl}
+            fallbackWasmUrl={fallbackWasmUrl}
             hovered={hovered}
             checked={checked}
+            onLoadError={() => setLoadFailed(true)}
           />
         </span>
       ) : (
@@ -178,17 +201,29 @@ export function AjdsRiveThemeSwitch({
 function DashedHudCanvas(props: {
   readonly src: string;
   readonly wasmUrl: string;
+  readonly fallbackWasmUrl: string;
   readonly size: number;
   readonly stateMachine: string;
   readonly artboard: string;
+  readonly onLoadError: () => void;
 }) {
-  configureAjdsRiveWasm(props.wasmUrl);
+  configureAjdsRiveWasm(props.wasmUrl, props.fallbackWasmUrl);
   const wrapRef = useRef<HTMLDivElement | null>(null);
+  const onErrorRef = useRef(props.onLoadError);
+  onErrorRef.current = props.onLoadError;
+  useEffect(() => {
+    RuntimeLoader.getInstance(
+      () => {},
+      () => onErrorRef.current(),
+    );
+  }, []);
+
   const { rive, RiveComponent } = useRive({
     src: props.src,
     artboard: props.artboard,
     stateMachines: props.stateMachine,
     autoplay: true,
+    onLoadError: () => props.onLoadError(),
     layout: new Layout({
       fit: Fit.Contain,
       alignment: Alignment.Center,
@@ -268,6 +303,7 @@ export interface AjdsRiveDashedHudProps {
   readonly size?: number;
   readonly src?: string;
   readonly wasmUrl?: string;
+  readonly fallbackWasmUrl?: string;
   readonly forceStatic?: boolean;
 }
 
@@ -275,16 +311,18 @@ export function AjdsRiveDashedHud({
   size = 160,
   src = "/rive/dashed-lines.riv",
   wasmUrl = "/rive/rive.wasm",
+  fallbackWasmUrl = "/rive/rive_fallback.wasm",
   forceStatic = false,
 }: AjdsRiveDashedHudProps) {
   const reducedMotion = useReducedMotion();
   const [mounted, setMounted] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  if (!mounted || reducedMotion || forceStatic) {
+  if (!mounted || reducedMotion || forceStatic || loadFailed) {
     return (
       <svg
         role="img"
@@ -329,9 +367,11 @@ export function AjdsRiveDashedHud({
     <DashedHudCanvas
       src={src}
       wasmUrl={wasmUrl}
+      fallbackWasmUrl={fallbackWasmUrl}
       size={size}
       artboard="Artboard"
       stateMachine="State Machine 1"
+      onLoadError={() => setLoadFailed(true)}
     />
   );
 }
