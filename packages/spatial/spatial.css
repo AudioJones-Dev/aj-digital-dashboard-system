@@ -73,6 +73,11 @@
   border-color: var(--aj-text);
 }
 
+.aj-spatial-dock-btn:disabled {
+  cursor: not-allowed;
+  border-style: dashed;
+}
+
 @media (max-width: 820px) {
   .aj-spatial-stage[data-dock="docked-right"],
   .aj-spatial-stage[data-dock="docked-left"] {

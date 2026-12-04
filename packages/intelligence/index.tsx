@@ -114,7 +114,7 @@ export function JarvisCoreCanvas({
       antialias: true,
       premultipliedAlpha: false,
     });
-    if (!gl) {
+    if (!gl || gl.isContextLost()) {
       setWebglReady(false);
       return;
     }
@@ -161,6 +161,11 @@ export function JarvisCoreCanvas({
     const startMs = performance.now();
 
     const render = (nowMs: number) => {
+      if (gl.isContextLost()) {
+        rafId = 0;
+        setWebglReady(false);
+        return;
+      }
       if (!visible || document.visibilityState === "hidden") {
         rafId = 0;
         return;

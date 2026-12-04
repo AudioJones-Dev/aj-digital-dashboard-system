@@ -179,7 +179,8 @@ const values = Object.fromEntries(Object.keys(entries).map(name => [name, css(na
 const shared = Object.keys(entries).filter(name => !name.startsWith('theme.'));
 
 let stylesheet = '/* Generated from tokens/ajds.tokens.json. Do not edit. */\n';
-stylesheet += '.ajds, :root[data-ajds-theme] {\n' + shared.map(name => `  --aj-${kebab(name)}: ${css(name)};`).join('\n') + '\n  --aj-profile-grain-enabled: 1;\n  --aj-profile-blur-scale: 1;\n}\n';
+stylesheet += ':root {\n  --aj-profile-grain-enabled: 1;\n  --aj-profile-blur-scale: 1;\n}\n';
+stylesheet += '.ajds, :root[data-ajds-theme] {\n' + shared.map(name => `  --aj-${kebab(name)}: ${css(name)};`).join('\n') + '\n}\n';
 
 const themes = {};
 for (const mode of ['dark', 'light']) {
@@ -191,12 +192,12 @@ for (const mode of ['dark', 'light']) {
 for (const profile of Object.values(experienceProfiles)) {
   const rowHeight = profile.density === 'compact' ? 'var(--aj-density-compact)' : 'var(--aj-density-comfortable)';
   const blurScale = profile.overlayMaterial === 'matte' ? 0 : 1;
-  stylesheet += `.ajds[data-ajds-profile="${profile.id}"], :root[data-ajds-profile="${profile.id}"] {\n`;
+  stylesheet += `[data-ajds-profile="${profile.id}"], [data-ajds-profile="${profile.id}"] .ajds {\n`;
   stylesheet += `  --aj-profile-row-height: ${rowHeight};\n  --aj-profile-container: ${profile.containerMax};\n  --aj-profile-grain-enabled: ${profile.grainEnabled};\n  --aj-profile-blur-scale: ${blurScale};\n}\n`;
 }
 
 stylesheet += '@media (prefers-reduced-motion: reduce) { .ajds, :root[data-ajds-theme] { --aj-motion-fast: 0ms; --aj-motion-standard: 0ms; } }\n';
-stylesheet += '@media (prefers-reduced-transparency: reduce) { .ajds, :root[data-ajds-theme] { --aj-material-acrylic-blur: 0px; --aj-material-glass-blur: 0px; --aj-material-acrylic-opacity: 1; --aj-material-glass-opacity: 1; --aj-profile-grain-enabled: 0; } }\n';
+stylesheet += '@media (prefers-reduced-transparency: reduce) { :root, .ajds, :root[data-ajds-theme], [data-ajds-profile], [data-ajds-profile] .ajds { --aj-material-acrylic-blur: 0px; --aj-material-glass-blur: 0px; --aj-material-acrylic-opacity: 1; --aj-material-glass-opacity: 1; --aj-profile-grain-enabled: 0; --aj-profile-blur-scale: 0; } }\n';
 
 const palette = Object.fromEntries(Object.keys(source.primitive.color).map(name => [kebab(name), css(`primitive.color.${name}`)]));
 const rune = {

@@ -188,6 +188,8 @@ function WorkbenchBody() {
 
           <SpatialWorkspace
             defaultDock="docked-right"
+            spatialEnabled={profile.spatialDocking}
+            overlayMaterial={profile.overlayMaterial}
             inspectorTitle="Tier 1 Digest Approval Inspector"
             main={
               <div className="aj-v2-cockpit-core">

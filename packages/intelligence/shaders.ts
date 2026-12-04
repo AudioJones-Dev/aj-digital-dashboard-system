@@ -37,20 +37,20 @@ void main() {
   float theta = atan(centered.y, centered.x);
 
   // Outer architectural containment ring
-  float outerRing = smoothstep(0.014, 0.0, abs(r - 0.78));
+  float outerRing = 1.0 - smoothstep(0.0, 0.014, abs(r - 0.78));
 
   // Harmonic FUI phase rings modulated by runtime coherence and audio/turn energy
   float waveA = sin(theta * 6.0 - u_time * (1.2 + u_energy * 2.4)) * (0.035 * (1.15 - u_coherence) + 0.018 * u_energy);
   float waveB = cos(theta * 12.0 + u_time * (0.8 + u_energy * 1.8)) * (0.016 * u_energy);
   float activeRadius = 0.54 + waveA + waveB;
-  float primaryFilament = smoothstep(0.022, 0.002, abs(r - activeRadius));
+  float primaryFilament = 1.0 - smoothstep(0.002, 0.022, abs(r - activeRadius));
 
   // Inner telemetry ticks (36 angular divisions)
   float tickMask = step(0.82, cos(theta * 36.0 + u_time * 0.35 * u_energy));
-  float innerTicks = smoothstep(0.012, 0.0, abs(r - 0.36)) * (0.35 + 0.65 * tickMask);
+  float innerTicks = (1.0 - smoothstep(0.0, 0.012, abs(r - 0.36))) * (0.35 + 0.65 * tickMask);
 
   // Core aperture
-  float corePulse = smoothstep(0.22 + 0.04 * u_energy, 0.0, r) * (0.14 + 0.28 * u_energy);
+  float corePulse = (1.0 - smoothstep(0.0, 0.22 + 0.04 * u_energy, r)) * (0.14 + 0.28 * u_energy);
 
   // Subtle monochromatic grain
   float grain = (hash21(v_uv * u_resolution + fract(u_time)) - 0.5) * 0.03;
@@ -60,7 +60,7 @@ void main() {
   col = mix(col, u_accent, clamp(primaryFilament * (0.65 + 0.35 * u_coherence) + corePulse, 0.0, 1.0));
   col += grain;
 
-  float vignette = smoothstep(0.98, 0.80, r);
+  float vignette = 1.0 - smoothstep(0.80, 0.98, r);
   outColor = vec4(clamp(col, 0.0, 1.0), vignette);
 }
 `;

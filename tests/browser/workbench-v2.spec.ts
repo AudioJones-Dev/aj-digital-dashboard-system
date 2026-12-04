@@ -26,7 +26,7 @@ test("AJDS v2.0 workbench switches across all 8 experience profiles, passes WCAG
     animations: "disabled",
   });
 
-  // Switch profile from ATLAS (cinematic-spatial) to Worksie (field-operations) and verify shader gate flips
+  // Switch profile from ATLAS (cinematic-spatial) to Worksie (field-operations) and verify shader, grain/blur cascade, and spatial docking gates
   await page.getByRole("button", { name: /Worksie/i }).click();
   await expect(page.locator("html")).toHaveAttribute(
     "data-ajds-profile",
@@ -34,12 +34,57 @@ test("AJDS v2.0 workbench switches across all 8 experience profiles, passes WCAG
   );
   await expect(page.getByText("Disabled").first()).toBeVisible();
 
-  // Switch back to ATLAS (cinematic-spatial) and test spatial dock modes
+  const worksieCascade = await page.evaluate(() => {
+    const ajds = document.querySelector(".ajds")!;
+    const styles = getComputedStyle(ajds);
+    return {
+      grainEnabled: styles.getPropertyValue("--aj-profile-grain-enabled").trim(),
+      blurScale: styles.getPropertyValue("--aj-profile-blur-scale").trim(),
+    };
+  });
+  expect(worksieCascade).toEqual({ grainEnabled: "0", blurScale: "0" });
+  await expect(page.getByRole("button", { name: "Left", exact: true })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Float", exact: true })).toBeDisabled();
+  await expect(page.locator(".aj-spatial-stage")).toHaveAttribute(
+    "data-dock",
+    "docked-right",
+  );
+
+  // Switch back to ATLAS (cinematic-spatial) and test spatial dock modes + floating stage bounds clamping
   await page.getByRole("button", { name: /ATLAS/i }).click();
   await expect(page.locator("html")).toHaveAttribute(
     "data-ajds-profile",
     "cinematic-spatial",
   );
+  const atlasCascade = await page.evaluate(() => {
+    const ajds = document.querySelector(".ajds")!;
+    const styles = getComputedStyle(ajds);
+    return {
+      grainEnabled: styles.getPropertyValue("--aj-profile-grain-enabled").trim(),
+      blurScale: styles.getPropertyValue("--aj-profile-blur-scale").trim(),
+    };
+  });
+  expect(atlasCascade).toEqual({ grainEnabled: "1", blurScale: "1" });
+
+  await page.getByRole("button", { name: "Float", exact: true }).click();
+  await expect(page.locator(".aj-spatial-stage")).toHaveAttribute(
+    "data-dock",
+    "floating",
+  );
+
+  // Attempt to drag floating inspector 400px upward above stage top; verify it stays clamped within stage bounds
+  const inspector = page.locator(".aj-spatial-inspector");
+  const stage = page.locator(".aj-spatial-stage");
+  const initialBox = (await inspector.boundingBox())!;
+  await page.mouse.move(initialBox.x + 40, initialBox.y + 16);
+  await page.mouse.down();
+  await page.mouse.move(initialBox.x + 40, initialBox.y - 400, { steps: 6 });
+  await page.mouse.up();
+  const afterBox = (await inspector.boundingBox())!;
+  const stageBox = (await stage.boundingBox())!;
+  expect(afterBox.y).toBeGreaterThanOrEqual(stageBox.y);
+  expect(afterBox.x + afterBox.width).toBeLessThanOrEqual(stageBox.x + stageBox.width + 1);
+
   await page.getByRole("button", { name: "Left", exact: true }).click();
   await expect(page.locator(".aj-spatial-stage")).toHaveAttribute(
     "data-dock",
