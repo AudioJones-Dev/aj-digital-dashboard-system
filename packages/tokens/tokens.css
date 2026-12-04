@@ -150,55 +150,55 @@
   --aj-status-ink: #080808;
   --aj-focus: #080808;
 }
-[data-ajds-profile="editorial"], [data-ajds-profile="editorial"] .ajds {
+[data-ajds-profile="editorial"], :root[data-ajds-theme][data-ajds-profile="editorial"], [data-ajds-profile="editorial"] .ajds {
   --aj-profile-row-height: var(--aj-density-comfortable);
   --aj-profile-container: var(--aj-container-wide);
   --aj-profile-grain-enabled: 1;
   --aj-profile-blur-scale: 0;
 }
-[data-ajds-profile="operational-intelligence"], [data-ajds-profile="operational-intelligence"] .ajds {
+[data-ajds-profile="operational-intelligence"], :root[data-ajds-theme][data-ajds-profile="operational-intelligence"], [data-ajds-profile="operational-intelligence"] .ajds {
   --aj-profile-row-height: var(--aj-density-comfortable);
   --aj-profile-container: var(--aj-container-app);
   --aj-profile-grain-enabled: 1;
   --aj-profile-blur-scale: 1;
 }
-[data-ajds-profile="field-operations"], [data-ajds-profile="field-operations"] .ajds {
+[data-ajds-profile="field-operations"], :root[data-ajds-theme][data-ajds-profile="field-operations"], [data-ajds-profile="field-operations"] .ajds {
   --aj-profile-row-height: var(--aj-density-comfortable);
   --aj-profile-container: var(--aj-container-app);
   --aj-profile-grain-enabled: 0;
   --aj-profile-blur-scale: 0;
 }
-[data-ajds-profile="analytical-intelligence"], [data-ajds-profile="analytical-intelligence"] .ajds {
+[data-ajds-profile="analytical-intelligence"], :root[data-ajds-theme][data-ajds-profile="analytical-intelligence"], [data-ajds-profile="analytical-intelligence"] .ajds {
   --aj-profile-row-height: var(--aj-density-compact);
   --aj-profile-container: var(--aj-container-wide);
   --aj-profile-grain-enabled: 0;
   --aj-profile-blur-scale: 1;
 }
-[data-ajds-profile="knowledge-visualization"], [data-ajds-profile="knowledge-visualization"] .ajds {
+[data-ajds-profile="knowledge-visualization"], :root[data-ajds-theme][data-ajds-profile="knowledge-visualization"], [data-ajds-profile="knowledge-visualization"] .ajds {
   --aj-profile-row-height: var(--aj-density-compact);
   --aj-profile-container: var(--aj-container-wide);
   --aj-profile-grain-enabled: 1;
   --aj-profile-blur-scale: 1;
 }
-[data-ajds-profile="mission-control"], [data-ajds-profile="mission-control"] .ajds {
+[data-ajds-profile="mission-control"], :root[data-ajds-theme][data-ajds-profile="mission-control"], [data-ajds-profile="mission-control"] .ajds {
   --aj-profile-row-height: var(--aj-density-compact);
   --aj-profile-container: var(--aj-container-wide);
   --aj-profile-grain-enabled: 0;
   --aj-profile-blur-scale: 0;
 }
-[data-ajds-profile="audio-reactive"], [data-ajds-profile="audio-reactive"] .ajds {
+[data-ajds-profile="audio-reactive"], :root[data-ajds-theme][data-ajds-profile="audio-reactive"], [data-ajds-profile="audio-reactive"] .ajds {
   --aj-profile-row-height: var(--aj-density-comfortable);
   --aj-profile-container: var(--aj-container-app);
   --aj-profile-grain-enabled: 1;
   --aj-profile-blur-scale: 1;
 }
-[data-ajds-profile="cinematic-spatial"], [data-ajds-profile="cinematic-spatial"] .ajds {
+[data-ajds-profile="cinematic-spatial"], :root[data-ajds-theme][data-ajds-profile="cinematic-spatial"], [data-ajds-profile="cinematic-spatial"] .ajds {
   --aj-profile-row-height: var(--aj-density-compact);
   --aj-profile-container: var(--aj-container-wide);
   --aj-profile-grain-enabled: 1;
   --aj-profile-blur-scale: 1;
 }
-[data-ajds-profile="savepoint-hud"], [data-ajds-profile="savepoint-hud"] .ajds {
+[data-ajds-profile="savepoint-hud"], :root[data-ajds-theme][data-ajds-profile="savepoint-hud"], [data-ajds-profile="savepoint-hud"] .ajds {
   --aj-profile-row-height: var(--aj-density-compact);
   --aj-profile-container: var(--aj-container-full-bleed);
   --aj-profile-grain-enabled: 0;
@@ -211,7 +211,7 @@
   --aj-font-display: var(--aj-font-savepoint-display);
   --aj-font-body: var(--aj-font-savepoint-ui);
 }
-[data-ajds-profile="savepoint-hud"][data-theme="dark"], [data-ajds-profile="savepoint-hud"] .ajds[data-theme="dark"] {
+:root[data-ajds-theme="dark"][data-ajds-profile="savepoint-hud"], [data-ajds-profile="savepoint-hud"][data-theme="dark"], [data-ajds-profile="savepoint-hud"] .ajds[data-theme="dark"] {
   --aj-bg: var(--aj-primitive-color-sp-void);
   --aj-surface: var(--aj-primitive-color-sp-paused);
   --aj-raised: var(--aj-primitive-color-sp-paused);

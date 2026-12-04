@@ -56,14 +56,24 @@ test("AJDS v2.0 workbench switches across all 9 experience profiles, passes WCAG
     "data-ajds-profile",
     "savepoint-hud",
   );
-  const savepointCascade = await page.evaluate(() => {
+  const savepointCascade = await page.evaluate(async () => {
+    await Promise.all([
+      document.fonts.load("16px Michroma"),
+      document.fonts.load('16px "Saira Semi Condensed"'),
+    ]);
+    await document.fonts.ready;
     const ajds = document.querySelector(".ajds")!;
     const styles = getComputedStyle(ajds);
+    const rootStyles = getComputedStyle(document.documentElement);
     return {
       grainEnabled: styles.getPropertyValue("--aj-profile-grain-enabled").trim(),
       blurScale: styles.getPropertyValue("--aj-profile-blur-scale").trim(),
       cardRadius: styles.getPropertyValue("--aj-radius-card").trim(),
       bg: styles.getPropertyValue("--aj-bg").trim().toUpperCase(),
+      portalRadius: rootStyles.getPropertyValue("--aj-radius-card").trim(),
+      portalBg: rootStyles.getPropertyValue("--aj-bg").trim().toUpperCase(),
+      michromaLoaded: document.fonts.check("16px Michroma"),
+      sairaLoaded: document.fonts.check('16px "Saira Semi Condensed"'),
     };
   });
   expect(savepointCascade).toEqual({
@@ -71,6 +81,10 @@ test("AJDS v2.0 workbench switches across all 9 experience profiles, passes WCAG
     blurScale: "0",
     cardRadius: "0px",
     bg: "#000000",
+    portalRadius: "0px",
+    portalBg: "#000000",
+    michromaLoaded: true,
+    sairaLoaded: true,
   });
   const savepointAxe = await new AxeBuilder({ page })
     .include(".ajds")
